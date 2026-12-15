@@ -1,0 +1,50 @@
+# Hands-on AI
+
+Learn AI by building it. An interactive website where you write real Python in the browser, train your own models, and use them on the page. There is nothing to install.
+
+**Open the website: https://fshammasi.github.io/hands-on-ai/**
+
+![The home page: a small neural network recognising a hand-drawn triangle](docs/home.png)
+
+## What you can build
+
+| Model | What you do with it |
+|---|---|
+| Spam detector | Type a message and see which words gave it away |
+| House price predictor | Move sliders to price a home |
+| Handwriting reader | Draw a digit and your neural network reads it |
+| Maze robot | Move the walls and it learns the new maze |
+| Film recommender | Rate films and get suggestions |
+| Name inventor | Give it the first letters and it makes up names |
+| Mini GPT | Train a small transformer that writes text |
+| Document assistant | Chat with a live AI that answers from your notes |
+
+Each model is built in 4 to 6 steps, and every step is checked.
+
+## Also inside
+
+- 27 lessons, each with a visual lab and a coding exercise
+- 37 short exercises, including five broken models to fix
+- A map of 62 types of AI, each with a small demo
+- A free Python playground and an AI studio
+- Four themes to choose from
+
+It starts with a first line of code and goes as far as backpropagation through attention.
+
+## The live AI
+
+Most of the site needs no AI service. For the parts that talk to a live AI, the website offers a small open model (Qwen) that downloads once, about 600 MB, and runs on your own device. It is free and private, but it makes many mistakes.
+
+## Run it on your computer
+
+```
+git clone https://github.com/fshammasi/hands-on-ai.git
+cd hands-on-ai
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. You need an internet connection the first time, because Python and the code editor load from public CDNs.
+
+## How it is made
+
+Plain HTML, CSS and JavaScript, with no build step. Python runs in the browser with [Pyodide](https://pyodide.org), or with [Skulpt](https://skulpt.org) and a small numpy replacement when Pyodide cannot load. The handwritten digits come from the public UCI digits dataset. The houses, films and ratings are made up.
