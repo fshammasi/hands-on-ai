@@ -204,3 +204,12 @@ mark{background:color-mix(in srgb,var(--a) 32%,var(--card));color:var(--ink);bor
 .codeit .tabs{margin-bottom:18px}.codeit h3{margin:0 0 6px}.tl2{line-height:1.9;margin:0 0 4px}
 @media(max-width:700px){.dig{grid-template-columns:minmax(0,1fr)}.dig .pad{max-width:320px}}
 .bcards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}@media(max-width:1060px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* course helper */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.helper .hbtn{position:fixed;inset-inline-end:max(16px,calc((100vw - 1400px)/2));bottom:18px;z-index:25;background:var(--a);color:var(--ona);border-color:transparent;border-radius:99px;padding:10px 20px;min-height:48px;gap:9px;font-weight:600;box-shadow:var(--deep)}.helper.open .hbtn{display:none}
+.hpan{position:fixed;inset-inline-end:max(16px,calc((100vw - 1400px)/2));bottom:18px;z-index:26;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 100px));height:min(620px,calc(100dvh - 100px));display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--deep);padding:14px 16px}
+.hpan header{display:flex;align-items:center;gap:6px}.hpan header b{flex:1;font-size:18px}.hpan header button{padding:4px 12px;font-size:14.5px;min-height:44px}.hpan .hmode{margin:0;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.hpan .log{flex:1;min-height:80px;max-height:none;margin:0;font-size:15.5px;line-height:1.5}.hpan .bub{padding:9px 14px}.hl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:-2px}.hl a{padding:5px 0}
+.hq{gap:6px}.hq button{font-size:14px;padding:6px 12px;min-height:40px}.hpan form{display:flex;gap:8px;margin:0}.hpan input{flex:1;min-width:0;margin:0}
+footer{padding-bottom:90px}@media(max-width:600px){.hpan{inset-inline:0;bottom:0;width:auto;height:min(600px,calc(100dvh - 60px));border-radius:var(--r) var(--r) 0 0}.helper .hbtn{bottom:12px;inset-inline-end:12px}}

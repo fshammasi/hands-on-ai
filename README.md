@@ -27,6 +27,7 @@ Each model is built in 4 to 6 steps, and every step is checked.
 - 37 short exercises, including five broken models to fix
 - A map of 62 types of AI, each with a small demo
 - A free Python playground and an AI studio
+- A course helper on every page that explains terms, gives hints and explains errors
 - Four themes to choose from
 
 It starts with a first line of code and goes as far as backpropagation through attention.
