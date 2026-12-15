@@ -1,7 +1,7 @@
 'use strict';
 /* Lesson fields: id, t(title), lead, core, tries, more, tech, code, real, quiz [question,[right answer first,...],why] */
 const PARTS=[
-{t:'Foundations',d:'What AI is, where it came from, and what makes learning machines different. No maths and no code.',L:[
+{t:'Foundations',d:'What AI is, where it came from, and what makes learning machines different. No maths, and your first lines of code.',L:[
 {id:'what-is-ai',t:'What AI actually is',lead:'AI, machine learning, deep learning and LLMs are not four rival things. Each one sits inside the one before.',
 core:`<p><b>Artificial intelligence</b> is the broad goal of getting computers to do tasks that seem to need intelligence: recognising a face, translating a sentence, planning a route.</p><p>There are two ways to get there. A person can write the rules, or the computer can <b>learn</b> them from examples. The second way is machine learning, and nearly all the AI you hear about today uses it.</p><p>Today’s systems are <b>narrow</b>: each is good at the kind of task it was built or trained for. Language models are unusually flexible, but they still make mistakes a person would not.</p>`,
 tries:['Open all four rings and say out loud what each one adds.','Sort the seven products. Look for anything that improves with more data.','Think of one app you used today. Which ring does it belong in?'],
