@@ -1,4 +1,33 @@
 'use strict';
+/* Where each lesson's facts can be checked: [label, link] */
+const SOURCES={
+'what-is-ai':[["Google: What is machine learning?","https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"]],
+'history':[["Vaswani and others, Attention Is All You Need (2017)","https://arxiv.org/abs/1706.03762"],["Kaplan and others, Scaling Laws for Neural Language Models (2020)","https://arxiv.org/abs/2001.08361"],["Nobel Prize in Physics 2024","https://www.nobelprize.org/prizes/physics/2024/summary/"],["Google DeepMind: gold-medal standard at the Mathematical Olympiad (2025)","https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"]],
+'rules-vs-learning':[["scikit-learn guide: naive Bayes","https://scikit-learn.org/stable/modules/naive_bayes.html"],["Google: Rules of machine learning","https://developers.google.com/machine-learning/guides/rules-of-ml"]],
+'nearest-neighbours':[["scikit-learn guide: nearest neighbours","https://scikit-learn.org/stable/modules/neighbors.html"]],
+'regression':[["scikit-learn guide: linear models","https://scikit-learn.org/stable/modules/linear_model.html"]],
+'gradient-descent':[["Stanford CS231n: Optimization","https://cs231n.github.io/optimization-1/"]],
+'overfitting':[["scikit-learn guide: cross-validation","https://scikit-learn.org/stable/modules/cross_validation.html"],["Belkin and others, on double descent (2018)","https://arxiv.org/abs/1812.11118"]],
+'measuring':[["scikit-learn guide: metrics and scoring","https://scikit-learn.org/stable/modules/model_evaluation.html"]],
+'clustering':[["scikit-learn guide: clustering","https://scikit-learn.org/stable/modules/clustering.html"]],
+'reinforcement':[["Mnih and others, Playing Atari with Deep Reinforcement Learning (2013)","https://arxiv.org/abs/1312.5602"]],
+'neuron':[["Michael Nielsen, Neural Networks and Deep Learning (free book)","http://neuralnetworksanddeeplearning.com/"]],
+'networks':[["Deep Learning (free book), chapter on deep networks","https://www.deeplearningbook.org/contents/mlp.html"]],
+'vision':[["Stanford CS231n: Convolutional networks","https://cs231n.github.io/convolutional-networks/"],["Dosovitskiy and others, vision transformers (2020)","https://arxiv.org/abs/2010.11929"]],
+'tokens':[["Sennrich and others, byte-pair encoding for text (2015)","https://arxiv.org/abs/1508.07909"]],
+'embeddings':[["Mikolov and others, word2vec (2013)","https://arxiv.org/abs/1301.3781"]],
+'attention':[["Vaswani and others, Attention Is All You Need (2017)","https://arxiv.org/abs/1706.03762"]],
+'next-word':[["Brown and others, Language Models are Few-Shot Learners (2020)","https://arxiv.org/abs/2005.14165"]],
+'training-llms':[["Ouyang and others, InstructGPT (2022)","https://arxiv.org/abs/2203.02155"],["DeepSeek-R1 (2025)","https://arxiv.org/abs/2501.12948"]],
+'prompting':[["Claude docs: Prompt engineering","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"],["Greshake and others, indirect prompt injection (2023)","https://arxiv.org/abs/2302.12173"]],
+'rag-agents':[["Lewis and others, Retrieval-Augmented Generation (2020)","https://arxiv.org/abs/2005.11401"],["Yao and others, ReAct (2022)","https://arxiv.org/abs/2210.03629"]],
+'image-generation':[["Ho and others, Denoising Diffusion Probabilistic Models (2020)","https://arxiv.org/abs/2006.11239"],["Rombach and others, latent diffusion (2021)","https://arxiv.org/abs/2112.10752"]],
+'limits':[["Kalai and others, Why Language Models Hallucinate (2025)","https://arxiv.org/abs/2509.04664"],["Database of court cases with AI-invented citations","https://www.damiencharlotin.com/hallucinations/"]],
+'fairness':[["Buolamwini and Gebru, Gender Shades (2018), the face analysis study","https://proceedings.mlr.press/v81/buolamwini18a.html"],["EU AI Act: dates when each rule applies","https://artificialintelligenceact.eu/implementation-timeline/"],["Kleinberg and others, why fairness goals conflict (2016)","https://arxiv.org/abs/1609.05807"]],
+'search-planning':[["Russell and Norvig, Artificial Intelligence: A Modern Approach","https://aima.cs.berkeley.edu/"]],
+'uncertainty':[["Scott Cunningham, Causal Inference (free book)","https://mixtape.scunning.com/"],["Angelopoulos and Bates, conformal prediction (2021)","https://arxiv.org/abs/2107.07511"]],
+'efficiency':[["Dettmers and others, 8-bit transformers (2022)","https://arxiv.org/abs/2208.07339"],["Hu and others, LoRA (2021)","https://arxiv.org/abs/2106.09685"],["Hinton and others, distillation (2015)","https://arxiv.org/abs/1503.02531"]],
+'production':[["Sculley and others, Hidden Technical Debt in Machine Learning Systems (2015)","https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html"]]};
 const TOOLS=['Classification','Regression','Clustering','Reinforcement','Language model'];
 const TOOLGAME=[['Predict how many ice creams a kiosk will sell tomorrow',1,'The answer is a number.'],['Decide whether a photo shows a ripe or unripe tomato',0,'The answer is one of two labels.'],['Discover types of shopper when nobody has defined any',2,'No labels exist, so you look for structure.'],['Teach a robot arm to stack blocks in a simulator',3,'It can try, fail and be rewarded many times.'],['Turn messy meeting notes into a clear summary',4,'Free text in, free text out.'],['Estimate the delivery time in minutes',1,'Minutes are a number.'],['Flag a card payment as normal or suspicious',0,'Two labels, learned from past cases.'],['Group thousands of news stories by topic with no topic list',2,'Clustering finds the groups first. A person names them.'],['Rewrite a legal letter in plain words',4,'A language model is built for this. Check the meaning afterwards.'],['Learn to play a new board game by playing itself',3,'Wins and losses are the reward.']];
 const PROJECTS=[
@@ -126,15 +155,15 @@ for seed in range(20):
     width.append(2 * q)
 print("target 0.90, achieved", round(np.mean(cover), 3), " width", round(np.mean(width), 1))`}];
 const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence is 0.1%. Roughly what share of positives are real?',['9%','99%','50%'],'Per 100,000 people: 99 true positives and about 999 false ones, so 99/1,098 ≈ 9%.'],
-['You standardise features on the full dataset, then split. What went wrong?',['Test statistics leaked into training','Nothing','The features are now correlated'],'Fit preprocessing on the training split only.'],
+['You standardise features on the full dataset, then split. What went wrong?',['Test statistics leaked into training','Nothing, because scaling does not use the labels','The features are now correlated'],'Fit preprocessing on the training split only.'],
 ['Doubling context length does what to naive self-attention compute?',['Quadruples it','Doubles it','Adds a constant'],'Every token attends to every token, so it is O(n²).'],
-['Why divide by √d in attention?',['To stop large dot products from saturating softmax','To normalise the output length','To save memory'],'The variance of a dot product grows with d.'],
+['Why divide by √d in attention?',['To stop large dot products from saturating softmax','To normalise the output length','To make every output vector have a length of exactly one'],'The variance of a dot product grows with d.'],
 ['Random forests decorrelate trees mainly by…',['Sampling features at each split','Pruning','Boosting residuals'],'The ensemble variance ρσ² + (1 − ρ)σ²/B falls as ρ falls.'],
-['Validation AUC is high but predicted probabilities are far off. What do you need?',['Calibration, such as Platt or isotonic','More layers','A higher threshold'],'AUC measures ranking only.'],
+['Validation AUC is high but predicted probabilities are far off. What do you need?',['Calibration, such as Platt or isotonic','More layers','A higher decision threshold for the positive class'],'AUC measures ranking only.'],
 ['Your LoRA has rank 16 on a 4,096 × 4,096 layer. How many trained weights?',['131,072','65,536','16,777,216'],'2 × 4,096 × 16 = 131,072.'],
-['Controlling for a collider will…',['Create a spurious association','Remove confounding','Change nothing'],'Conditioning on a common effect opens a path between its causes.'],
+['Controlling for a collider will…',['Create a spurious association','Remove confounding','Remove confounding between its two causes'],'Conditioning on a common effect opens a path between its causes.'],
 ['RLHF reward keeps rising while human ratings fall. This is…',['Reward over-optimisation','Underfitting','Vanishing gradients'],'The policy is exploiting errors in the reward model. Goodhart’s law in action.'],
-['Which loss does logistic regression minimise?',['Cross-entropy, which is convex in the weights','Squared error, non-convex','Hinge loss'],'Convexity means any local minimum is global.'],
+['Which loss does logistic regression minimise?',['Cross-entropy, which is convex in the weights','Squared error, which is non-convex in the weights','Hinge loss'],'Convexity means any local minimum is global.'],
 ['An agent succeeds at each step 98% of the time. Over 50 independent steps?',['About 36%','About 98%','About 64%'],'0.98⁵⁰ ≈ 0.364.'],
 ['t-SNE shows two clusters far apart. What can you conclude about the distance?',['Very little','They are very different','They are twice as far as nearby ones'],'t-SNE preserves neighbourhoods, not global distances.'],
 ['Temperature goes to 0. Sampling becomes…',['Greedy decoding','Uniform','Beam search'],'All the mass moves to the highest logit.'],
@@ -187,7 +216,7 @@ Regression|Predicting a number, such as a price.|regression
 Reinforcement learning|Learning from rewards for actions.|reinforcement
 RLHF|Reinforcement learning from human feedback: tuning a model towards answers people prefer.|training-llms
 Supervised learning|Learning from examples that come with the right answer.|nearest-neighbours
-Temperature|A setting that makes generated text safer (low) or more varied (high).|next-word
+Temperature|A setting that makes generated text more predictable (low) or more varied (high). Low does not mean more truthful.|next-word
 Test set|Data kept hidden during training and used to judge the model fairly.|overfitting
 Token|A chunk of text, often a word or part of a word.|tokens
 Transfer learning|Reusing what a model learned on one task for another.|vision
