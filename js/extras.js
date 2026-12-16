@@ -23,6 +23,7 @@ const SOURCES={
 'rag-agents':[["Lewis and others, Retrieval-Augmented Generation (2020)","https://arxiv.org/abs/2005.11401"],["Yao and others, ReAct (2022)","https://arxiv.org/abs/2210.03629"]],
 'image-generation':[["Ho and others, Denoising Diffusion Probabilistic Models (2020)","https://arxiv.org/abs/2006.11239"],["Rombach and others, latent diffusion (2021)","https://arxiv.org/abs/2112.10752"]],
 'limits':[["Kalai and others, Why Language Models Hallucinate (2025)","https://arxiv.org/abs/2509.04664"],["Database of court cases with AI-invented citations","https://www.damiencharlotin.com/hallucinations/"]],
+'everyday':[["U.S. Copyright Office: Copyright and Artificial Intelligence","https://www.copyright.gov/ai/"],["UNESCO: Guidance for generative AI in education and research","https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"],["NIST: AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],["C2PA: how content credentials work","https://c2pa.org/"]],
 'fairness':[["Buolamwini and Gebru, Gender Shades (2018), the face analysis study","https://proceedings.mlr.press/v81/buolamwini18a.html"],["EU AI Act: dates when each rule applies","https://artificialintelligenceact.eu/implementation-timeline/"],["Kleinberg and others, why fairness goals conflict (2016)","https://arxiv.org/abs/1609.05807"]],
 'search-planning':[["Russell and Norvig, Artificial Intelligence: A Modern Approach","https://aima.cs.berkeley.edu/"]],
 'uncertainty':[["Scott Cunningham, Causal Inference (free book)","https://mixtape.scunning.com/"],["Angelopoulos and Bates, conformal prediction (2021)","https://arxiv.org/abs/2107.07511"]],
@@ -171,6 +172,7 @@ const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence
 const GLOSS=`Activation function|The rule that decides how strongly a neuron fires, such as ReLU or sigmoid.|neuron
 Agent|An AI system that works towards a goal in a loop, choosing tools and reacting to results.|rag-agents
 AI (artificial intelligence)|Getting computers to do tasks that seem to need intelligence.|what-is-ai
+AI-generated content label|A mark or signed record showing that AI made or changed a picture, video or text.|everyday
 Alignment|Making sure an AI system does what people actually intend.|fairness
 Attention|A mechanism that lets each token weigh how relevant the others are.|attention
 Backpropagation|Working out how much each weight contributed to the error, layer by layer from the end.|networks
@@ -183,11 +185,13 @@ Confusion matrix|A table of right and wrong predictions, split by type.|measurin
 Context window|The maximum number of tokens a model can consider at once.|tokens
 Cross-validation|Testing a model several times on different held-out parts of the data.|overfitting
 Data leakage|When information about the answer slips into the training inputs.|overfitting
+Deepfake|A realistic fake of a real person’s face or voice, made with AI.|everyday
 Deep learning|Machine learning with neural networks that have many layers.|networks
 Diffusion model|A model that creates images by removing noise step by step.|image-generation
 Embedding|A list of numbers that represents meaning, so similar things are close.|embeddings
 Epoch|One full pass through the training data.|gradient-descent
 Feature|An input measurement that a model uses, such as size or age.|nearest-neighbours
+Calibration|How well a model’s confidence matches how often it is right.|measuring
 Few-shot prompting|Including a few worked examples in a prompt.|prompting
 Fine-tuning|Training an existing model further on a smaller, specific dataset.|training-llms
 Generative AI|Models that create new text, images, audio or code.|what-is-ai
@@ -197,9 +201,11 @@ Hallucination|A false statement that a model presents as fact.|limits
 Hyperparameter|A setting you choose before training, such as the learning rate or K.|gradient-descent
 Inference|Using a trained model to get answers, as opposed to training it.|training-llms
 Knowledge cutoff|The date where a model’s training data ends.|training-llms
+KV cache|Saved results for earlier tokens, so a language model does not recompute them for each new one.|attention
 Label|The correct answer attached to a training example.|nearest-neighbours
 Learning rate|The size of each step during training.|gradient-descent
 LLM (large language model)|A very large neural network trained to predict the next token of text.|next-word
+LoRA|A cheap way to adapt a large model by training two small matrices beside its frozen weights.|efficiency
 Loss|One number that says how wrong a model is. Training lowers it.|regression
 Machine learning|Building systems that improve from examples instead of hand-written rules.|rules-vs-learning
 Multimodal|Able to work with more than one kind of data, such as text and images.|image-generation

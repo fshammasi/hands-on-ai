@@ -9,7 +9,7 @@ const partList=p=>`<div class="part cpart"><div><h2>${p[1]}</h2><p>${p[2]}</p></
 function home(){const n=done(),m=UIB.count(),nb=UIB.nextBuild(),nx=CH.find(c=>!D.done[c.id])||CH[0];
  main.innerHTML=`<section class="band sky"><div class="intro2"><div><h1>Build AI models yourself</h1><p style="margin:16px 0 22px">Real Python in your browser, with nothing to install. Build ${BUILDS.length} complete models in small steps, each one checked, then use what you made.</p><div class="row" style="margin:0"><a class="btn go" href="#build-${nb.id}">${UIB.n(nb)?'Continue':'Start'}: ${nb.t}</a><a class="btn" href="#playground">Free playground</a><a class="btn" href="#studio">Talk to a live AI</a></div>${n+m?`<div class="prog" role="img" aria-label="Progress"><b style="width:${(n+m)/(CH.length+BUILDS.length)*100}%"></b></div><p style="margin:0">${m} of ${BUILDS.length} models built, ${n} of ${CH.length} exercises done</p>`:''}</div>
  <div class="console" id="try"></div></div></section>
- <section class="band" id="builds"><h2>Models to build</h2><p style="margin:12px 0 0">Each takes 4 to 6 steps. Never coded? Do the first three exercises below, then the spam detector.</p>${UIB.cards()}</section>
+ <section class="band" id="builds"><h2>Models to build</h2><p style="margin:12px 0 0">Each takes 4 to 6 steps. Never coded? Follow the <a href="#path-new">path from zero</a>, which leads you to the spam detector.</p>${UIB.cards()}</section>
  <section class="band"><h2>${CH.length} short exercises</h2><p style="margin:12px 0 34px">One idea each, with hints and instant checks. Next up: <a href="#code-${nx.id}">${nx.t}</a>.</p>${CPARTS.map(partList).join('')}</section>`;
  window.SITE.fillThumbs();
  coder($('#try'),{code:'import math\n\n# A neuron. Change the weights and run it again.\nhours, sleep = 6, 8\ntotal = 0.7 * hours + 0.4 * sleep - 6\nchance = 1 / (1 + math.exp(-total))\nprint("Chance of passing:", round(chance * 100), "%")\n'})}
@@ -42,11 +42,12 @@ const bd=h=>h.startsWith('build-')&&BUILDS.find(b=>b.id===h.slice(6));
 const route=h=>{PY.stop();ctl?.abort();if(h==='code')home();else if(h==='playground')playground();else if(h==='studio')studio();else if(h.startsWith('code-')&&by(h.slice(5)))challenge(by(h.slice(5)));else if(h.startsWith('build-')&&bd(h))UIB.page(bd(h));else return'';const c=by(h.slice(5))||bd(h);return h==='playground'?'Playground':h==='studio'?'AI studio':c?c.t:'Build'};
 /* Any code block on the site becomes an editor */
 const wireRun=r=>$$('[data-run]',r).forEach(b=>b.onclick=()=>{const box=b.closest('.code'),code=$('code',box).textContent;box.classList.remove('code');box.classList.add('live');coder(box,{code,first:code})});
-const forLesson=id=>CH.filter(c=>c.l===id);
+const forLesson=id=>CH.filter(c=>c.l===id&&!c.b);
 /* The exercise inside a lesson */
 function inline(el,id,pass){const L=forLesson(id),B=UIB.forLesson(id),show=c=>{const live=c.p==='live',plain=s=>s.replace(/<[^>]+>/g,'');
  el.innerHTML=`${L.length>1?`<div class="words tabs">${L.map(x=>`<button type="button" data-c="${x.id}" aria-pressed="${x===c}">${D.done[x.id]?'✓ ':''}${x.t}</button>`).join('')}</div>`:''}<h3>${c.t}</h3><p>${c.i}</p><ol>${c.s.map(s=>`<li>${s}</li>`).join('')}</ol>${live?'<div class="aibar"></div>':''}<div class="cdh"></div>${c.h.map((h,k)=>`<details class="hood"><summary>Hint ${k+1}</summary><p>${esc(h)}</p></details>`).join('')}<details class="hood"><summary>Show a solution</summary><pre><code>${esc(c.a)}</code></pre></details>${B.length?`<p class="say">Ready for the real thing? <a href="#build-${B[0].id}">Build the whole model: ${B[0].t}</a></p>`:''}`;
  if(live)AI.bar($('.aibar',el));$$('[data-c]',el).forEach(b=>b.onclick=()=>{PY.stop();show(by(b.dataset.c))});
  coder($('.cdh',el),{code:D.code[c.id]??c.c,first:c.c,tests:c.x,fake:c.f,tutor:plain(c.i+' '+c.s.join(' ')),change:v=>{v===c.c?delete D.code[c.id]:D.code[c.id]=v;save()},win:'This lesson is marked as done.',passed(){D.done[c.id]=1;save();pass()}})};show(L.find(c=>!D.done[c.id])||L[0]);
  const io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting)){io.disconnect();PY.warm()}});io.observe(el)}
-return{route,wireRun,forLesson,done,inline,partList,cards:UIB.cards,next:UIB.nextBuild,started:b=>UIB.n(b)}})();
+const isDone=(k,id)=>k==='code'?!!D.done[id]:UIB.fin(BUILDS.find(b=>b.id===id));
+return{route,isDone,wireRun,forLesson,done,inline,partList,cards:UIB.cards,next:UIB.nextBuild,started:b=>UIB.n(b)}})();

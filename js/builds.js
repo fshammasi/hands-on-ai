@@ -99,7 +99,7 @@ for w, score in why(message):
 `,h:['sorted(pairs, key=...) sorts. The weight is p[1].','sorted(pairs, key=lambda p: p[1], reverse=True)'],
 x:[['Strongest spam word first','r=why("the free report")\nassert r[0][0]=="free", "free should come first, you have "+str(r)'],['Every word is listed','assert len(why("the free report"))==3, "Expected 3 pairs"']]}]},
 
-{id:'houses',t:'House price predictor',pic:'linear-logistic',lv:'Beginner',l:'regression',d:'Trains on 240 homes, then prices any home you describe with three sliders.',ui:'houses',
+{id:'houses',t:'House price predictor',pic:'linear-logistic',lv:'Intermediate',l:'regression',d:'Trains on 240 homes, then prices any home you describe with three sliders.',ui:'houses',
 u:'send(float(predict(*ARGS)))',steps:[
 {t:'Split the data',i:'Keep some homes hidden until the end. That is the only honest exam for a model.',s:['The homes are in random order already. Train on the first 200.','Test on the remaining 40.'],
 src:S`

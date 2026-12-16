@@ -23,14 +23,17 @@ Each model is built in 4 to 6 steps, and every step is checked.
 
 ## Also inside
 
-- 27 lessons, each with a visual lab and a coding exercise
-- 37 short exercises, including five broken models to fix
+- Three learning paths: new to coding, some Python, and working with AI
+- 28 lessons, each with a visual lab, a coding exercise and sources to check
+- Python from zero: ten small exercises, up to the numpy the builds use
+- An expert track: autograd, a tokeniser, KV cache, LoRA, speculative decoding, DPO, calibration and conformal prediction
+- 53 short exercises in total, including five broken models to fix
 - A map of 62 types of AI, each with a small demo
 - A free Python playground and an AI studio
 - A course helper on every page that explains terms, gives hints and explains errors
 - Four themes to choose from
 
-It starts with a first line of code and goes as far as backpropagation through attention.
+It is for complete beginners and for experts who want to go deeper: it starts with a first line of code and goes as far as backpropagation through attention.
 
 ## The live AI
 
