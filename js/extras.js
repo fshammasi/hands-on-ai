@@ -168,8 +168,60 @@ const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence
 ['An agent succeeds at each step 98% of the time. Over 50 independent steps?',['About 36%','About 98%','About 64%'],'0.98⁵⁰ ≈ 0.364.'],
 ['t-SNE shows two clusters far apart. What can you conclude about the distance?',['Very little','They are very different','They are twice as far as nearby ones'],'t-SNE preserves neighbourhoods, not global distances.'],
 ['Temperature goes to 0. Sampling becomes…',['Greedy decoding','Uniform','Beam search'],'All the mass moves to the highest logit.'],
-['Why is a random split wrong for a demand forecast?',['The model trains on the future','It is too slow','It removes the trend'],'Use a time-based or rolling-origin split.']];
-const GLOSS=`Activation function|The rule that decides how strongly a neuron fires, such as ReLU or sigmoid.|neuron
+['Why is a random split wrong for a demand forecast?',['The model trains on the future','It is too slow','It removes the trend'],'Use a time-based or rolling-origin split.'],
+['Training loss falls smoothly, then suddenly becomes NaN. What do you check first?',['Learning rate and exploding gradients','The size of the test set','The random seed used for shuffling the data'],'Overflow in the weights or the loss is the usual cause. Lower the rate, clip gradients, and look for log(0).'],
+['In LoRA, why does B start at zero?',['So training begins exactly at the base model','So that the two small matrices use less memory on the chip','So that A receives no gradient for the whole of training'],'BA is zero at the start. B gets a gradient at once, and then so does A.'],
+['What does a KV cache save?',['Recomputing keys and values for earlier tokens','Loading the model weights from disk for each new request','Storing answers so that repeated questions are free'],'Only the new token’s query, key and value are computed at each step.'],
+['With speculative decoding done correctly, the output distribution…',['Matches the large model exactly','Matches the small draft model, which is why it is faster','Lies halfway between the small and the large model'],'The accept-reject rule corrects for the draft.'],
+['The base rate of fraud is 0.1%. Which curve tells you most?',['Precision-recall','ROC, because it does not depend on the threshold','The training loss over time'],'ROC can look excellent while nearly every alarm is false.'],
+['Your model was tested on 50 comparisons and won 29. What can you claim?',['Nothing firm yet. The interval includes 50%','It is better, because 58% is clearly more than half','It is 8 percentage points better than the old one'],'You need far more comparisons for a difference of that size.'],
+['Why use group-wise splits for medical images?',['One patient’s images could land in both sets','It makes each training epoch run noticeably faster','Because a hospital must keep equal numbers of each disease'],'Otherwise the model can recognise the patient instead of the disease.'],
+['Conformal prediction at 90% promises…',['90% coverage on average, if the data is exchangeable','90% coverage for each individual input, whatever the data','That the model is right in 90% of all cases'],'The guarantee is an average over new cases from the same source.'],
+['Doubling both the width and the depth of an MLP does roughly what to its parameters?',['Multiplies them by 8','Multiplies them by 4','Doubles them'],'Weights per layer grow with width squared, and there are twice as many layers: 4 × 2 = 8.'],
+['Layer norm is preferred to batch norm in transformers mainly because…',['It does not depend on the other examples in the batch','It has no learned parameters, so it is faster to train','It removes the need for residual connections'],'Text has variable lengths and generation often runs with one example at a time.'],
+['In gradient boosting, each new tree is fitted to…',['The negative gradient of the loss','A random sample of the original labels','The predictions of the best tree so far'],'For squared error, that is simply what is still wrong.'],
+['Your RAG system gives a fluent but wrong answer. What do you check first?',['Whether the right passage was retrieved','Whether the temperature was set high enough','Whether the model has enough parameters'],'Measure retrieval by itself before you blame the generator.'],
+['An AI judge prefers the first answer 65% of the time, whichever it is. What do you do?',['Swap the order and average both results','Trust it, because a strong preference shows confidence','Remove the first answer from every comparison'],'Position bias is common in AI judges. Length bias is worth checking too.'],
+['INT4 weights for a 70B model need about…',['35 GB','70 GB','280 GB'],'70 billion × 4 ÷ 8 = 35 billion bytes, before the KV cache.'],
+['Why can accuracy fall when you drop rows with missing values?',['The rows left over may not be typical','Because missing values hold the largest numbers','Because models need a fixed number of rows'],'Dropping rows is safe mainly when values are missing completely at random.'],
+['Importance of a feature drops to near zero after you add a copy of it. Why?',['The two copies share the credit','The feature never mattered, and the copy revealed it','The copy introduced random noise into the model'],'Correlated features split importance, so a low score does not mean useless.']];
+const GLOSS=`Adam|A popular way to train that gives every weight its own step size.|gradient-descent
+Aleatoric and epistemic uncertainty|Noise in the world that data cannot remove, and the model’s own ignorance, which more data can reduce.|uncertainty
+Backdoor path|A hidden route that makes two things move together without one causing the other.|uncertainty
+Boosting|Building many small trees in a row, each fixing the mistakes of the ones before.|overfitting
+Causal mask|The rule that stops a language model from looking at words that come later.|attention
+Content credentials|A signed history attached to a picture or video, showing how it was made.|everyday
+Decision tree|A model that asks a chain of yes/no questions learned from data.|overfitting
+Direct preference optimisation (DPO)|A way to teach a model people’s preferences without a separate reward model.|training-llms
+Drift|When live data slowly stops looking like the training data.|production
+Dropout|Switching off random neurons during training, to fight overfitting.|networks
+F1 score|One number that combines precision and recall.|measuring
+Filter|A small grid of weights that slides over a picture looking for one pattern.|vision
+Heuristic|A quick estimate that tells a search where to look first.|search-planning
+Interpretability|The study of what happens inside a model, and why it gives an answer.|networks
+Layer normalisation|Pulling the numbers in a layer back to an average of 0 and a spread of 1, so training stays stable.|attention
+MAE and RMSE|Two averages of how far number predictions miss. RMSE punishes big misses more.|measuring
+Model Context Protocol (MCP)|A shared standard for connecting AI models to tools and data.|rag-agents
+Multi-head attention|Several attention steps side by side, each free to follow something different.|attention
+Normal distribution|The bell-shaped curve that many measurements follow.|uncertainty
+Perplexity|Roughly how many options a language model is hesitating between. Lower is better.|next-word
+Proxy|A column that quietly stands in for another, such as postcode for income.|fairness
+Pruning|Removing weights or branches that hardly matter.|efficiency
+Q-learning|Learning a score for every action in every situation, from rewards.|reinforcement
+Quantisation|Storing weights with fewer bits, so a model is smaller and faster.|efficiency
+Query, key and value|What a word is looking for, what it offers, and what it passes on.|attention
+Random forest|Many varied decision trees that vote.|overfitting
+Regularisation|A penalty that keeps a model simple, to fight overfitting.|overfitting
+ReLU|An activation that passes positive numbers and turns negative ones into 0.|neuron
+Reward hacking|Earning the reward without doing what was meant.|reinforcement
+Scaling laws|The finding that language models improve smoothly with more size, data and computing.|history
+Semantic search|Search by meaning instead of exact words.|embeddings
+Sigmoid|An S-shaped curve that turns any number into a value between 0 and 1.|neuron
+Softmax|Turns a list of scores into chances that add up to 1.|next-word
+Speculative decoding|A small model drafts words and a large one checks them, which is faster.|efficiency
+Sycophancy|When a model agrees with you to please you.|limits
+Top-k and top-p|Two ways to limit which words a model may choose from.|next-word
+Activation function|The rule that decides how strongly a neuron fires, such as ReLU or sigmoid.|neuron
 Agent|An AI system that works towards a goal in a loop, choosing tools and reacting to results.|rag-agents
 AI (artificial intelligence)|Getting computers to do tasks that seem to need intelligence.|what-is-ai
 AI-generated content label|A mark or signed record showing that AI made or changed a picture, video or text.|everyday
@@ -229,5 +281,5 @@ Transfer learning|Reusing what a model learned on one task for another.|vision
 Transformer|The attention-based network design behind modern language models.|attention
 Underfitting|When a model is too simple to capture the pattern.|overfitting
 Unsupervised learning|Finding structure in data that has no labels.|clustering
-Weight|A number that sets how much an input matters to a neuron.|neuron`.split('\n').map(l=>l.split('|'));
+Weight|A number that sets how much an input matters to a neuron.|neuron`.split('\n').map(l=>l.split('|')).sort((a,b)=>a[0].localeCompare(b[0]));
 if(typeof module!=='undefined')module.exports={PROJECTS,GLOSS};

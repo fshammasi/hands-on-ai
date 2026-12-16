@@ -458,7 +458,7 @@ for title, stars in recommend([(0, 5), (4, 1)])[:4]:
 `,h:['It is the line from step 3 with taste in place of P[p].','sorted(scores, key=lambda x: x[1], reverse=True)'],
 x:[['Space fans get space films','r=[t for t,s in recommend([(0,5),(1,5),(4,1)])]\nassert "The Last Signal" in r[:3], "The top three were "+str(r[:3])'],['Romance fans get something else','r=[t for t,s in recommend([(0,1),(4,5),(5,5)])]\nassert "The Tea House" in r[:3], "The top three were "+str(r[:3])'],['Never suggests a film you rated','assert len(recommend([(0,5)]))==films-1, "Leave out the films in mine"']]}]},
 
-{id:'names',t:'Name inventor',pic:'distillation',lv:'Advanced',l:'next-word',d:'A neural language model that reads nearly 300 names letter by letter, then makes up new ones from your first letters.',ui:'names',
+{id:'names',t:'Name inventor',pic:'names',lv:'Advanced',l:'next-word',d:'A neural language model that reads nearly 300 names letter by letter, then makes up new ones from your first letters.',ui:'names',
 u:'send([invent(ARGS[0], ARGS[1]) for _ in range(8)])',steps:[
 {t:'Make the examples',i:'The model sees 3 letters and must guess the next one. A dot marks the start and the end of a name.',s:['Give each letter a number.','For each letter, store the 3 before it in <code>X</code> and the letter itself in <code>Y</code>.'],
 src:S`
@@ -721,7 +721,7 @@ print(write("a small fish"))
 `,h:['rng.choice(V, p=p) picks a character number by its chance.','out.append(int(rng.choice(V, p=p)))'],
 x:[['Continues your text','w=write("the cat",60)\nassert w.startswith("the cat") and len(w)==67, "Got "+repr(w)'],['Writes mostly real words','w=write("the cat",300,.4).split()[:-1]\nk=set(text.split())\nr=sum(v in k for v in w)/len(w)\nassert len(w)>20 and r>.7, "Only "+str(round(r*100))+"% of its words are real"']]}]},
 
-{id:'assistant',t:'Assistant that knows your documents',pic:'agentic',lv:'Intermediate',live:1,l:'rag-agents',d:'Connect a live AI to your own facts. It looks things up, names its source, remembers the chat and admits when it does not know.',ui:'chat',
+{id:'assistant',t:'Assistant that knows your documents',pic:'docs',lv:'Intermediate',live:1,l:'rag-agents',d:'Connect a live AI to your own facts. It looks things up, names its source, remembers the chat and admits when it does not know.',ui:'chat',
 u:'send(await chat(ARGS))',steps:[
 {t:'Search your documents',i:'The AI has never seen these notes. First find the note that fits the question.',s:['Count how many question words each note shares.','Return the two best names, and skip notes that share nothing.'],
 src:S`

@@ -216,3 +216,7 @@ footer{padding-bottom:90px}@media(max-width:600px){.hpan{inset-inline:0;bottom:0
 
 /* Learning paths */
 .clist.path a{align-items:flex-start}.clist.path .ck{flex:none}.clist.path small{display:block;font-size:15px;line-height:1.45;color:var(--soft);font-weight:400;margin-top:2px}.need{font-size:16px;margin:0 0 18px}.lvl a.btn{font-size:15px;padding:8px 16px}
+/* Tap-to-explain words */
+.term{all:unset;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--a);text-decoration-thickness:2px;text-underline-offset:4px}.term:focus-visible{outline:3px solid var(--b);outline-offset:2px;border-radius:4px}
+.def{display:block;margin:8px 0 12px;padding:12px 16px;border-left:4px solid var(--a);background:var(--tint);border-radius:var(--rs);font-size:16px;line-height:1.5;color:var(--ink);font-weight:400}.def a{white-space:nowrap}
+.tip{font-size:15px;color:var(--soft)}fieldset legend small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-bottom:4px}[hidden]{display:none!important}
