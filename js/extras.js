@@ -22,6 +22,7 @@ const SOURCES={
 'prompting':[["Claude docs: Prompt engineering","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"],["Greshake and others, indirect prompt injection (2023)","https://arxiv.org/abs/2302.12173"]],
 'rag-agents':[["Lewis and others, Retrieval-Augmented Generation (2020)","https://arxiv.org/abs/2005.11401"],["Yao and others, ReAct (2022)","https://arxiv.org/abs/2210.03629"]],
 'image-generation':[["Ho and others, Denoising Diffusion Probabilistic Models (2020)","https://arxiv.org/abs/2006.11239"],["Rombach and others, latent diffusion (2021)","https://arxiv.org/abs/2112.10752"]],
+'text-to-speech':[["van den Oord and others, WaveNet (2016)","https://arxiv.org/abs/1609.03499"],["Shen and others, Tacotron 2 (2017)","https://arxiv.org/abs/1712.05884"],["Ren and others, FastSpeech 2 (2020)","https://arxiv.org/abs/2006.04558"],["Wang and others, VALL-E (2023)","https://arxiv.org/abs/2301.02111"]],
 'limits':[["Kalai and others, Why Language Models Hallucinate (2025)","https://arxiv.org/abs/2509.04664"],["Database of court cases with AI-invented citations","https://www.damiencharlotin.com/hallucinations/"]],
 'everyday':[["U.S. Copyright Office: Copyright and Artificial Intelligence","https://www.copyright.gov/ai/"],["UNESCO: Guidance for generative AI in education and research","https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"],["NIST: AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],["C2PA: how content credentials work","https://c2pa.org/"]],
 'fairness':[["Buolamwini and Gebru, Gender Shades (2018), the face analysis study","https://proceedings.mlr.press/v81/buolamwini18a.html"],["EU AI Act: dates when each rule applies","https://artificialintelligenceact.eu/implementation-timeline/"],["Kleinberg and others, why fairness goals conflict (2016)","https://arxiv.org/abs/1609.05807"]],
@@ -185,7 +186,10 @@ const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence
 ['INT4 weights for a 70B model need about…',['35 GB','70 GB','280 GB'],'70 billion × 4 ÷ 8 = 35 billion bytes, before the KV cache.'],
 ['Why can accuracy fall when you drop rows with missing values?',['The rows left over may not be typical','Because missing values hold the largest numbers','Because models need a fixed number of rows'],'Dropping rows is safe mainly when values are missing completely at random.'],
 ['Importance of a feature drops to near zero after you add a copy of it. Why?',['The two copies share the credit','The feature never mattered, and the copy revealed it','The copy introduced random noise into the model'],'Correlated features split importance, so a low score does not mean useless.']];
-const GLOSS=`Anomaly detection|Finding the rare cases that do not look like the others, such as a stolen card being used.|ai-anomaly
+const GLOSS=`Phoneme|A basic sound of a language. “Ship” has three: sh, i, p.|text-to-speech
+Prosody|The melody of speech: which sounds are longer, louder or higher.|text-to-speech
+Text to speech (TTS)|Turning written words into a voice that you can hear.|text-to-speech
+Anomaly detection|Finding the rare cases that do not look like the others, such as a stolen card being used.|ai-anomaly
 API (application programming interface)|A fixed way for one program to ask another for something, such as sending a text and getting back a label.|ai-deployment
 Batch job|Work done in one go at a set time, such as scoring all customers every night.|ai-deployment
 Chip layout|Deciding where the parts of a computer chip go, so that the wires are short.|ai-optimisation
@@ -233,7 +237,7 @@ State space model|A network that reads a sequence while keeping a summary of fix
 Text-to-video|Making a short film clip from a written description.|ai-video-3d
 TPU (tensor processing unit)|Google’s chip built only for the sums that neural networks need.|ai-hardware
 Upscaling|Making a small picture larger and filling in likely detail.|ai-gan
-Vocoder|The part of a speech system that turns a plan of the sound into a real sound wave.|ai-tts
+Vocoder|The part of a speech system that turns a plan of the sound into a real sound wave.|text-to-speech
 Voice assistant|A program you talk to. It joins speech to text, a language model and text to speech.|ai-asr
 Voice cloning|Making a computer voice that sounds like a certain person, sometimes from a few seconds of audio.|ai-tts
 YOLO (you only look once)|A family of fast object detectors that find all the boxes in one pass.|ai-detection

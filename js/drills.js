@@ -101,6 +101,31 @@ show(noisy, "only 20% kept")
 show(remove_noise(noisy, noise, 0.2), "noise removed")
 `,k:['# each new pixel is a * picture + b * noise\n    return [[0 for','# each new pixel is a * picture + b * noise\n    return [[a * pic[r][c] + b * noise[r][c] for','# turn the formula around\n    return [[0 for','# turn the formula around\n    return [[(noisy[r][c] - b * noise[r][c]) / a for','      # TODO','','      # TODO',''],h:['a * pic[r][c] + b * noise[r][c]','Take away b * noise[r][c], then divide by a.'],
 x:[['The noise is mixed in','n=add_noise(picture,noise,.36)\nassert abs(n[3][3]-(.6*picture[3][3]+.8*noise[3][3]))<1e-9, "With keep = 0.36, a is 0.6 and b is 0.8"'],['The picture comes back','n=add_noise(picture,noise,.2)\nr=remove_noise(n,noise,.2)\nassert all(abs(r[i][j]-picture[i][j])<1e-9 for i in range(8) for j in range(8)) and n[3][3]!=0, "It should match the original picture"']]}],
+['denoise',{id:'read-aloud',p:'nn',t:'Prepare text for a voice',l:'text-to-speech',i:'Before a computer can speak, it turns every symbol into a word and every word into sounds.',
+s:['Finish <code>clean</code>: if a word is in <code>SHORT</code>, use the full form instead.','Finish <code>sounds</code>: add the sounds of each word from <code>SOUNDS</code>. If a word is missing, add its letters one by one.'],
+c:S`SHORT = {"dr.": "doctor", "3": "three", "km": "kilometres"}
+SOUNDS = {"doctor": ["d", "o", "k", "t", "er"], "ran": ["r", "a", "n"],
+          "three": ["th", "r", "ee"], "ship": ["sh", "i", "p"],
+          "kilometres": ["k", "i", "l", "o", "m", "ee", "t", "er", "z"]}
+
+def clean(text):
+    words = []
+    for word in text.lower().split():
+        # TODO: swap the word if it is in SHORT
+        words.append(word)
+    return words
+
+def sounds(words):
+    out = []
+    for word in words:
+        pass             # TODO: add the sounds, or the letters
+    return out
+
+words = clean("Dr. Kim ran 3 km")
+print(words)
+print(sounds(words))
+`,k:['        # TODO: swap the word if it is in SHORT','        if word in SHORT:\n            word = SHORT[word]','        pass             # TODO: add the sounds, or the letters','        if word in SOUNDS:\n            out += SOUNDS[word]\n        else:\n            out += list(word)'],h:['if word in SHORT: and on the next line word = SHORT[word]','out += SOUNDS[word] adds a whole list. list("kim") gives ["k", "i", "m"].'],
+x:[['Symbols become words','assert clean("Dr. Kim ran 3 km")==["doctor","kim","ran","three","kilometres"], "You returned "+str(clean("Dr. Kim ran 3 km"))'],['Known words use their sounds','assert sounds(["ship"])==["sh","i","p"], "ship gave "+str(sounds(["ship"]))'],['Unknown words use their letters','assert sounds(["ran","kim"])==["r","a","n","k","i","m"], "You returned "+str(sounds(["ran","kim"]))']]}],
 ['bigram',{id:'similar',p:'llm',t:'Words with similar meaning',l:'embeddings',i:'Each word is a point in space. The angle between two words tells you how alike they are.',
 s:['Finish <code>similarity</code>: the dot product divided by both lengths.','Finish <code>nearest</code>: the most similar word that is not in <code>skip</code>.','Run it to see king - man + woman.'],
 c:S`import math
