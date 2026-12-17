@@ -247,3 +247,16 @@ footer{padding-bottom:90px}@media(max-width:600px){.hpan{inset-inline:0;bottom:0
 @media(prefers-reduced-motion:reduce){.helper .hbtn{transition:none}}
 
 .added{margin:10px 0 0;font-size:15.5px;color:var(--soft);min-height:1.6em}.added a{display:inline-block;padding:4px 0}
+
+/* links to the parts of a lesson */
+.onpage{align-items:center;gap:2px 18px;margin:14px 0 0;font-size:15.5px}.onpage span{color:var(--soft)}.onpage a{padding:0;min-height:44px;font-size:15.5px;color:var(--link,var(--ink));text-decoration:underline;text-underline-offset:4px}.onpage a:hover{background:none}
+article>section:focus{outline:none}
+/* text to speech lab */
+.vlab{margin:18px 0 8px;font-weight:600}.vex{display:flex;flex-wrap:wrap;gap:8px}.vex button{font-size:15px;padding:6px 14px;min-height:44px}
+.vhead{margin:30px 0 14px}.vstep{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 14px}.vstep h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:19px}.vstep>p{margin:0 0 14px;color:var(--soft)}
+.vstep .num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--a);color:var(--ona);font-size:16px}
+.vchip{display:inline-block;background:var(--tint);border:2px solid transparent;border-radius:10px;padding:6px 12px;margin:0 6px 6px 0}.vchip.on{border-color:var(--a)}.vchip span{color:var(--soft)}
+.vwide{overflow-x:auto;background:var(--tint);border-radius:12px;padding:8px}
+@media(max-width:600px){.vstep{padding:16px 14px}.vex button{font-size:14.5px;padding:6px 10px}.onpage{gap:0 16px}.onpage span{width:100%}}
+.added:empty{display:none}
+@media(max-width:350px){html{scroll-padding-top:172px}}
