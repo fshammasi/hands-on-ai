@@ -4,7 +4,7 @@ const PY=(()=>{
 const W=`const npInit=${NPJS.toString()},NPPY=${JSON.stringify(NPPY)},LABPY=${JSON.stringify(LABPY)};let LAB={},kept=null;
 const labData=n=>{if(n!=='digits')return JSON.stringify(LAB[n]);const x=[],p=LAB.px;for(let i=0;i<p.length;i+=64)x.push(Array.from(p.slice(i,i+64),c=>parseInt(c,17)));return JSON.stringify({x,y:Array.from(LAB.ans,Number)})},labPost=j=>{const d=JSON.parse(j);if('ret' in d||!quiet)post(d)};
 let py,sk,out,lines;const post=m=>postMessage(m),CDN='https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';let n=0;const wait={};
-let inPre=false;const askJS=s=>inPre?Promise.resolve('(skipped)'):new Promise((y,z)=>{const id=++n;wait[id]=[y,z];post({ask:id,m:s})});
+const BIG={sklearn:'scikit-learn',pandas:'pandas',matplotlib:'matplotlib'};let inPre=false;const askJS=s=>inPre?Promise.resolve('(skipped)'):new Promise((y,z)=>{const id=++n;wait[id]=[y,z];post({ask:id,m:s})});
 const print=s=>{if(quiet===2)return;if(++lines>2000)throw Error('Stopped after 2,000 lines of output.');out.push(s);if(!quiet)post({out:s})};let quiet=false;
 const boot=async()=>{post({st:'Loading Python. The first time takes a few seconds.'});
  try{await fetch(CDN+'pyodide-lock.json');importScripts(CDN+'pyodide.js');py=await loadPyodide({indexURL:CDN,stdout:s=>print(s+'\\n'),stderr:()=>{}});py.globals.set('_ask_js',askJS);
@@ -33,7 +33,7 @@ const ready=boot();
 const FAKE='calls=[]\\nasync def ask(prompt):\\n    calls.append(prompt)\\n    return str(reply(prompt))\\n';
 const text='def text_of(p):\\n    return p if isinstance(p,str) else " ".join(str(m["content"]) for m in p)\\n';
 async function runPy(d){
- const src=(d.pre||'')+'\\n'+d.code,imp=py.runPython('from pyodide.code import find_imports\\nfind_imports')(src).toJs();if(imp.some(i=>!['ai','json','re','math','random','lab'].includes(i)))post({st:'Loading the libraries your code imports'});
+ const src=(d.pre||'')+'\\n'+d.code,imp=py.runPython('from pyodide.code import find_imports\\nfind_imports')(src).toJs();if(imp.some(i=>!['ai','json','re','math','random','lab'].includes(i)))post({st:imp.some(i=>BIG[i]&&!py.loadedPackages[BIG[i]])?'Downloading the libraries your code imports. The first time can take up to a minute.':'Loading the libraries your code imports'});
  await py.loadPackagesFromImports(src,{messageCallback(){},errorCallback(){}});post({st:''});
  const fake=async g=>{if(d.tests)await py.runPythonAsync(text+(d.fake||'def reply(p):\\n    return "ok"\\n')+FAKE+"import sys\\nsys.modules['ai'].ask=ask\\n",{globals:g});else{py.runPython("_m.ask=_real");g.set('ask',py.globals.get('_real'))}};
  let g;if(d.keep&&kept?.key===d.pre)g=kept.g;else{g=py.toPy({__name__:'__main__'});await fake(g);if(d.pre){post({st:d.say||''});quiet=2;inPre=true;try{await py.runPythonAsync(d.pre,{globals:g,filename:'before.py'})}finally{inPre=false}py.runPython('_figs()');post({st:''})}kept=d.keep?{key:d.pre,g}:null}
@@ -71,8 +71,11 @@ let cmP;const loadCM=()=>cmP||(cmP=new Promise((y,n)=>{const B='https://cdnjs.cl
 function editor(host,code,o={}){
  const ta=document.createElement('textarea');ta.value=code;ta.spellcheck=false;ta.className='raw';ta.setAttribute('aria-label',o.label||'Python code');ta.setAttribute('autocapitalize','off');ta.rows=Math.min(24,code.split('\n').length+1);host.append(ta);let cm;const ch=()=>o.change?.(api.value);ta.oninput=ch;
  ta.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();o.run?.()}};
- const api={get value(){return cm?cm.getValue():ta.value},set value(v){cm?cm.setValue(v):ta.value=v;ch()},mark(n){if(!cm)return;cm.eachLine(l=>{cm.removeLineClass(l,'background','bad')});if(n>0&&n<=cm.lineCount()){cm.addLineClass(n-1,'background','bad');cm.scrollIntoView({line:n-1,ch:0},60)}}};
- loadCM().then(()=>{if(!ta.isConnected)return;const run=()=>o.run?.();cm=CodeMirror.fromTextArea(ta,{mode:'python',lineNumbers:true,indentUnit:4,viewportMargin:Infinity,matchBrackets:true,autoCloseBrackets:true,lineWrapping:innerWidth<700,inputStyle:'contenteditable',extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    '),'Shift-Tab':'indentLess',Esc:c=>c.getInputField().blur(),'Cmd-Enter':run,'Ctrl-Enter':run}});cm.getInputField().setAttribute('aria-label',o.label||'Python code');cm.on('change',ch)}).catch(()=>{});
+ /* Long lists of data start folded, so the line to change is in view */
+ const fold=()=>{if(!o.fold)return;const L=cm.getValue().split('\n');L.forEach((t,i)=>{if(!/^\w+ = [[{]$/.test(t))return;const j=L.findIndex((x,k)=>k>i&&/^[\]}]$/.test(x));if(j-i<6||L.slice(i,j).some(x=>x.includes('#')))return;
+  const b=document.createElement('button');b.type='button';b.className='foldb';b.textContent=`Show ${j-i-1} lines of data`;const m=cm.markText({line:i,ch:t.length},{line:j,ch:0},{replacedWith:b,clearOnEnter:true});b.onclick=()=>{m.clear();cm.focus()}})};
+ const api={get value(){return cm?cm.getValue():ta.value},set value(v){if(cm){cm.setValue(v);fold()}else ta.value=v;ch()},mark(n){if(!cm)return;cm.eachLine(l=>{cm.removeLineClass(l,'background','bad')});if(n>0&&n<=cm.lineCount()){cm.addLineClass(n-1,'background','bad');cm.scrollIntoView({line:n-1,ch:0},60)}}};
+ loadCM().then(()=>{if(!ta.isConnected)return;const run=()=>o.run?.();cm=CodeMirror.fromTextArea(ta,{mode:'python',lineNumbers:true,indentUnit:4,viewportMargin:Infinity,matchBrackets:true,autoCloseBrackets:true,lineWrapping:innerWidth<700,inputStyle:'contenteditable',extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    '),'Shift-Tab':'indentLess',Esc:c=>c.getInputField().blur(),'Cmd-Enter':run,'Ctrl-Enter':run}});cm.getInputField().setAttribute('aria-label',o.label||'Python code');cm.on('change',ch);fold()}).catch(()=>{});
  return api}
 
 /* Charts and pictures drawn by the lab module */
@@ -80,18 +83,22 @@ const fmt=v=>Math.abs(v)>=100?Math.round(v).toLocaleString('en'):String(+v.toFix
 const plotSVG=v=>{v=v.map(Number).filter(isFinite);const W=520,H=150,a=Math.min(...v),b=Math.max(...v),q=b-a||1,n=Math.max(1,v.length-1);return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${[.1,.5,.9].map(y=>`<path d="M0 ${H*y}H${W}" stroke="#2b2f36"/>`).join('')}<polyline points="${v.map((y,i)=>(4+i/n*(W-8)).toFixed(1)+','+(H*.9-(y-a)/q*H*.8).toFixed(1)).join(' ')}" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/></svg>`};
 const gridSVG=g=>{const R=g.length,C=g[0].length,f=g.flat(),a=Math.min(...f),b=Math.max(...f),q=b-a||1;return`<svg viewBox="0 0 ${C} ${R}" role="img" aria-label="Picture made of numbers" shape-rendering="crispEdges">${g.map((r,i)=>r.map((v,j)=>`<rect x="${j}" y="${i}" width="1.02" height="1.02" fill="#fff" opacity="${(.04+.96*(v-a)/q).toFixed(2)}"/>`).join('')).join('')}</svg>`};
 
+/* Big libraries are slow the first time, so say so before the learner presses Run */
+const HEAVY={sklearn:'scikit-learn',pandas:'pandas',matplotlib:'matplotlib'},GOT=new Set,heavy=c=>[...new Set([...c.matchAll(/^\s*(?:from|import)\s+(sklearn|pandas|matplotlib)\b/gm)].map(m=>m[1]))].filter(k=>!GOT.has(k));
 /* Editor + buttons + output. o: {code, tests, fake, change, passed, tutor} */
 function coder(host,o){
- host.innerHTML=`<div class="ed"></div><div class="row"><button type="button" class="go" data-k="run">Run</button>${o.tests?'<button type="button" data-k="check">Check my answer</button>':''}<button type="button" data-k="stop" hidden>Stop</button>${o.tutor?'<button type="button" data-k="tutor">Ask the AI for a hint</button>':''}<button type="button" data-k="reset">Reset code</button></div><p class="status" role="status"></p><div class="console2" role="log" aria-label="Output" hidden></div><div class="results" aria-live="polite"></div><div class="tutor say" hidden></div>`;
+ host.innerHTML=`<div class="ed"></div><div class="row"><button type="button" class="go" data-k="run">Run</button>${o.tests?'<button type="button" data-k="check">Check my answer</button>':''}<button type="button" data-k="stop" hidden>Stop</button>${o.tutor?'<button type="button" data-k="tutor">Ask the AI for a hint</button>':''}<button type="button" data-k="reset">Reset code</button></div><p class="slow" hidden></p><p class="status" role="status"></p><div class="console2" role="log" aria-label="Output" hidden></div><div class="results" aria-live="polite"></div><div class="tutor say" hidden></div>`;
  const q=k=>$(`[data-k=${k}]`,host),log=$('.console2',host),st=$('.status',host),res=$('.results',host),tu=$('.tutor',host);let last='',tick;
- const ed=editor($('.ed',host),o.code,{change:o.change,run:()=>go()});
+ const slow=()=>{const n=$('.slow',host),k=PY.engine==='basic'?[]:heavy(ed.value);n.hidden=!k.length;n.textContent=k.length?`This code uses ${k.map(x=>HEAVY[x]).join(' and ')}. The first run downloads ${k.length>1?'them':'it'}, which can take up to a minute. After that it is much faster.`:''};
+ const ed=editor($('.ed',host),o.code,{change:v=>{slow();o.change?.(v)},run:()=>go(),fold:o.fold});
+ slow();
  const add=(t,c)=>{log.hidden=false;const s=document.createElement('span');if(c)s.className=c;s.textContent=t;log.append(s);log.scrollTop=log.scrollHeight};
  const draw=d=>{log.hidden=false;const f=document.createElement('figure');f.className=d.grid?'lg':'lp';f.innerHTML=d.grid?gridSVG(d.grid):plotSVG(d.plot);const c=document.createElement('figcaption');c.textContent=d.label+(d.plot?`: from ${fmt(d.plot[0])} to ${fmt(d.plot[d.plot.length-1])}`:'');f.append(c);const s=document.createElement('span');s.append(f);log.append(s)};
  const busy=b=>{['run','check','reset'].forEach(k=>q(k)&&(q(k).disabled=b));q('stop').hidden=!b;clearTimeout(tick);if(b)tick=setTimeout(()=>{if(!st.textContent)st.textContent='Still running. If this looks stuck, press Stop.'},8000);else st.textContent=''};
  const go=async tests=>{if(q('run').disabled)return;ed.mark(0);log.textContent='';log.hidden=true;res.innerHTML='';last='';busy(true);let all=0,ok=0;const sent=ed.value;
   const r=await PY.run({code:ed.value,tests,fake:o.fake,pre:o.pre?.(),say:o.pre?'Running your earlier steps':''},d=>{if(d.st!==undefined)st.textContent=d.st;if(d.out){last+=d.out;add(d.out)}if(d.plot||d.grid)draw(d);if(d.img){log.hidden=false;const i=new Image;i.src='data:image/png;base64,'+d.img;i.alt='Chart drawn by your code';log.append(i)}
    if(d.test){all++;ok+=d.ok;const p=document.createElement('p');p.className=d.ok?'y':'n';p.textContent=(d.ok?'✓ ':'✗ ')+d.test;if(!d.ok&&d.why){const s=document.createElement('small');s.textContent=d.why;p.append(s)}res.append(p)}});
-  if(!host.isConnected)return;busy(false);
+  if(!r.err)heavy(sent).forEach(k=>GOT.add(k));if(!host.isConnected)return;busy(false);slow();
   if(r.err){const e=errText(r.err);last+=e.msg;if(/^Stopped/.test(e.msg))add(e.msg+'\n','dim');else{add((e.line?`Line ${e.line}: `:'')+e.msg+'\n','er');if(e.help)add(e.help+'\n','dim');ed.mark(e.line)}}
   else if(!tests&&!log.childNodes.length)add('Finished. Your code printed nothing. Use print() to see a value.\n','dim');
   if(tests&&!r.err){const p=document.createElement('p');p.className='say';p.innerHTML=ok===all?'<b>All checks passed.</b> '+(o.win||'Exercise complete.'):`<b>${ok} of ${all} checks passed.</b> Fix the first ✗ and check again.`;res.append(p);last=res.innerText;if(ok===all)o.passed?.(sent)}(tests&&!r.err?res:log).scrollIntoView({block:'nearest'})};

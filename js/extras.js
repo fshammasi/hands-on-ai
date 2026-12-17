@@ -118,7 +118,7 @@ X, y = load_digits(return_X_y=True); X = X / 16
 X_pool, X_test, y_pool, y_test = train_test_split(X, y, random_state=0, stratify=y)
 
 def student(X, targets, seed):
-    m = MLPRegressor((16,), activation="tanh", max_iter=1500, random_state=seed)
+    m = MLPRegressor(hidden_layer_sizes=(16,), activation="tanh", max_iter=1500, random_state=seed)
     return (m.fit(X, targets).predict(X_test).argmax(1) == y_test).mean()
 
 scores = {"teacher": [], "student alone": [], "distilled": []}

@@ -16,8 +16,8 @@ const fillThumbs=()=>{const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.is
 
 window.SITE={cardx,fillThumbs};
 function home(){
-  const n=count(),nx=next(),nb=CODE.next();
-  main.innerHTML=`<section class="band sky hero"><div class="intro"><h1>Learn AI by building it</h1><div><p>Write real models in your browser, from a spam detector to your own mini GPT. See each idea move, then code it yourself.</p><div class="row" style="margin:0"><a class="btn go" href="#build-${nb.id}">${CODE.started(nb)?'Continue: '+nb.t:'Build your first model'}</a><a class="btn" href="#${nx.id}">${n?'Next lesson: '+nx.t:'Start with lesson 1'}</a></div></div></div>
+  const n=count(),nx=next(),nb=CODE.next(),P0=PATHS[0],k0=P0.s.filter(pdone).length,fresh=!n&&!CODE.started(nb);
+  main.innerHTML=`<section class="band sky hero"><div class="intro"><h1>Learn AI by building it</h1><div><p>Write real models in your browser, from a spam detector to your own mini GPT. See each idea move, then code it yourself.</p><div class="row" style="margin:0">${fresh?`<a class="btn go" data-l="${P0.lv}" href="${k0?phref(P0.s.find(s=>!pdone(s))||P0.s[0]):'#path-'+P0.id}">${k0?'Continue: '+pname(P0.s.find(s=>!pdone(s))||P0.s[0]):'New to coding? Start here'}</a><a class="btn" href="#build-${nb.id}">Build your first model</a>`:`<a class="btn go" href="#build-${nb.id}">${CODE.started(nb)?'Continue: '+nb.t:'Build your first model'}</a><a class="btn" href="#${nx.id}">${n?'Next lesson: '+nx.t:'Start with lesson 1'}</a>`}</div></div></div>
   <div class="console"><div class="net"><canvas class="pad" id="pad" role="img" aria-label="Drawing pad"></canvas><svg class="wires" id="wires" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"></svg><div class="outs" id="outs" aria-live="polite"></div></div>
   <div class="foot"><p id="netnote">This is a real neural network. Draw a circle, square, triangle or cross and watch 16 neurons decide.</p><div class="row">${btn('pad-c','Clear and draw')}${btn('pad-n','Show me another')}</div></div></div></section>
   <section class="band"><h2>Where would you like to start?</h2><div class="three">${PATHS.map(p=>{const k=p.s.filter(pdone).length,nx=p.s.find(s=>!pdone(s))||p.s[0];return`<div><h3>${p.t}</h3><p>${p.d}</p><p style="margin-top:-6px">${k?`${k} of ${p.s.length} steps done`:`${p.s.length} steps. Starts with: ${pname(p.s[0])}`}</p><a class="btn" data-l="${p.lv}" href="${phref(nx)}">${k&&k<p.s.length?'Continue: '+pname(nx):'Start here'}</a><a style="margin-top:12px" data-l="${p.lv}" href="#path-${p.id}">See the whole path</a></div>`}).join('')}</div></section>
@@ -88,6 +88,22 @@ function labs(id){
   <section class="band"><div class="lab"><h2>${LABS[l.id].t}</h2><p>${LABS[l.id].d}.</p><div id="lab"></div></div></section><section class="band"><div class="part"><div><h2>Things to try</h2></div><div><ul>${l.tries.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn" href="#${l.id}">Read the lesson: ${l.t}</a></div></div></section>`;
   $('#lab-s').onchange=e=>location.hash='lab-'+e.target.value;mount(l.id,$('#lab'))}
 
+/* Progress as a file: download it, or check a file and restore from it */
+const KEYC='hands-on-ai-code';
+function cleanSave(f){
+  const O=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},only=(x,ok)=>Object.fromEntries(Object.entries(O(x)).filter(([k,v])=>ok(k,v))),str=(k,v)=>typeof v==='string';
+  if(f?.app!==KEY||!f.site||!f.code)return null;const s=O(f.site),c=O(f.code),ex=new Set(CH.map(x=>x.id)),b={};
+  BUILDS.forEach(x=>{const z=O(O(c.b)[x.id]),st=(k,v)=>str(k,v)&&/^\d+$/.test(k)&&+k<x.steps.length;if(O(c.b)[x.id])b[x.id]={ok:only(z.ok,st),code:only(z.code,st),at:Number.isInteger(z.at)&&z.at>=0?z.at:0}});
+  return{site:{done:only(s.done,k=>byId[k]),lvl:[1,2,3].includes(s.lvl)?s.lvl:1,last:byId[s.last]?s.last:'',seen:only(s.seen,k=>typ['ai-'+k]),miss:only(s.miss,(k,v)=>v===1)},code:{done:only(c.done,k=>ex.has(k)),code:only(c.code,str),b}}}
+function saver(){
+  const out=$('#sv-r'),say=t=>out.innerHTML=`<p class="say">${t}</p>`,file=$('#sv-f');
+  $('#sv-d').onclick=()=>{let code={};try{code=JSON.parse(localStorage.getItem(KEYC)||'{}')}catch{}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,site:S,code})],{type:'application/json'}));a.href=u;a.download='hands-on-ai-progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('Your browser is downloading <b>hands-on-ai-progress.json</b>. Keep it somewhere safe.')};
+  $('#sv-u').onclick=()=>file.click();
+  file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;let d=null;try{d=cleanSave(JSON.parse(await f.text()))}catch{}if(!d){say('This is not a progress file from this website. Nothing was changed.');return}
+    const l=Object.keys(d.site.done).length,e=Object.keys(d.code.done).length,m=Object.values(d.code.b).reduce((a,z)=>a+Object.keys(z.ok).length,0);
+    say(`Done in this file: ${l} of ${LESSONS.length} lessons, ${e} of ${CH.length} exercises and ${m} of ${BUILDS.reduce((a,x)=>a+x.steps.length,0)} build steps. Restoring it replaces the progress in this browser.`);out.insertAdjacentHTML('beforeend',`<div class="row">${btn('sv-y','Replace my progress','go')}${btn('sv-n','Cancel')}</div>`);
+    $('#sv-n').onclick=()=>say('Nothing was changed.');$('#sv-y').onclick=()=>{const old=[KEY,KEYC].map(k=>{try{return localStorage.getItem(k)}catch{return null}});try{localStorage.setItem(KEY,JSON.stringify(d.site));localStorage.setItem(KEYC,JSON.stringify(d.code));location.reload()}catch{try{[KEY,KEYC].forEach((k,i)=>old[i]===null?localStorage.removeItem(k):localStorage.setItem(k,old[i]))}catch{}say('This browser did not allow the progress to be saved. Nothing was changed.')}}}}
+
 /* Learning paths */
 const pdone=([k,id])=>k==='lesson'?!!S.done[id]:CODE.isDone(k,id),phref=([k,id])=>'#'+(k==='lesson'?id:k+'-'+id),pname=([k,id])=>k==='lesson'?byId[id].t:(k==='build'?BUILDS:CH).find(x=>x.id===id).t;
 function path(id){
@@ -96,8 +112,9 @@ function path(id){
   <section class="band"><div class="part"><div><h2>${p.t}</h2><p>${p.d}</p>${k?`<div class="prog" role="img" aria-label="${k} of ${p.s.length} steps done"><b style="width:${k/p.s.length*100}%"></b></div><p>${k} of ${p.s.length} steps done</p>`:''}<a class="btn go" href="${phref(nx||p.s[0])}">${nx?(k?'Continue: ':'Start: ')+pname(nx):'Finished. See what is next below'}</a></div><ol class="clist path">${p.s.map((s,i)=>`<li><a href="${phref(s)}"><span class="ck ${pdone(s)?'on':''}">${pdone(s)?'✓':i+1}</span><span><b>${pname(s)}</b><small>${{lesson:'Lesson',code:'Exercise',build:'Build'}[s[0]]}. ${s[2]}</small></span></a></li>`).join('')}</ol></div></section>
   <section class="band sky" id="after"><h2>After this website</h2><p style="margin-top:12px">${p.id==='new'?'Keep going with these free guides.':'Here you write every line by hand, so you know what happens inside. In a job, a framework such as PyTorch does it for you.'}</p>${p.id==='new'?'':BRIDGE.map(b=>`<h3 style="margin:24px 0 10px">${b[0]}</h3><div class="two" style="gap:14px"><div class="code"><p style="margin:0 0 6px">What you wrote</p><pre><code>${esc(b[1])}</code></pre></div><div class="code"><p style="margin:0 0 6px">The same in PyTorch</p><pre><code>${esc(b[2])}</code></pre></div></div>`).join('')+'<p style="margin-top:18px">PyTorch does not run on this page. Try it in <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>, which is free and also runs in your browser.</p>'}
   <div class="three">${A[1].map(a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p><a class="btn" href="${a[2]}" target="_blank" rel="noopener">Open</a></div>`).join('')}</div></section>
-  <section class="band"><h2>Projects of your own</h2><p style="margin-top:12px">Change a model you built here into something only you would make.</p><div class="cards" style="margin-top:22px">${IDEAS.map(i=>cardx('#'+i[2],BUILDS.find(b=>'build-'+b.id===i[2]).pic,i[0],i[1],false)).join('')}</div></section>`;
-  fillThumbs();$$('.clist a,.btn.go',main).forEach(a=>a.addEventListener('click',()=>{S.lvl=p.lv;save()}))}
+  <section class="band"><h2>Projects of your own</h2><p style="margin-top:12px">Change a model you built here into something only you would make.</p><div class="cards" style="margin-top:22px">${IDEAS.map(i=>cardx('#'+i[2],BUILDS.find(b=>'build-'+b.id===i[2]).pic,i[0],i[1],false)).join('')}</div></section>
+  <section class="band" id="save" tabindex="-1"><div class="part"><div><h2>Save your progress</h2></div><div><p style="margin-top:0">Your progress and code are kept only in this browser. Download a copy to keep them safe, or to move them to another browser or device.</p><div class="row">${btn('sv-d','Download my progress')}${btn('sv-u','Restore from a file')}</div><input type="file" id="sv-f" accept=".json,application/json" aria-label="Progress file" hidden><div id="sv-r" aria-live="polite"></div></div></div></section>`;
+  saver();fillThumbs();$$('.clist a,.btn.go',main).forEach(a=>a.addEventListener('click',()=>{S.lvl=p.lv;save()}))}
 
 let tab="fix";
 function practice(){
@@ -134,15 +151,17 @@ function family(f,go){
   if(go){const s=$('#sec-'+go.id);s.scrollIntoView({behavior:'instant'});s.focus({preventScroll:true})}}
 
 const ALLG=[...GLOSS.map(g=>[...g]),...TYPES.filter(t=>!GLOSS.some(g=>g[0].toLowerCase().startsWith(t.s.toLowerCase().split(',')[0].replace(/s$/,'')))).map(t=>[t.t,t.d,'ai-'+t.id])].sort((a,b)=>a[0].localeCompare(b[0]));
+const LET=[...new Set(ALLG.map(g=>g[0][0].toUpperCase()))];
 function gloss(){
-  main.innerHTML=`<section class="band sky"><h1>Glossary</h1><label for="gs" style="display:block;max-width:460px;margin-top:18px">Search ${ALLG.length} terms<input type="search" id="gs" placeholder="Try “token” or “error”"></label></section><section class="band"><p id="gn" aria-live="polite" style="margin:0"></p><div class="gl" id="gl" style="margin-top:0"></div></section>`;
-  const f=()=>{const q=$('#gs').value.trim().toLowerCase(),r=ALLG.filter(g=>(g[0]+g[1]).toLowerCase().includes(q));$('#gl').innerHTML=r.map(g=>`<div><h3>${g[0]}</h3><p>${g[1]} <a href="#${g[2]}">${g[2].startsWith('ai-')?'Try it':'See lesson'}</a></p></div>`).join('');$('#gn').textContent=r.length?'':'No term matches. Try a shorter word.'};$('#gs').oninput=f;f()}
+  let at=innerWidth<700?LET[0]:'All'; /* one letter at a time on a phone */
+  main.innerHTML=`<section class="band sky"><h1>Glossary</h1><label for="gs" style="display:block;max-width:460px;margin-top:18px">Search ${ALLG.length} terms<input type="search" id="gs" placeholder="Try “token” or “error”"></label></section><section class="band"><div class="az" id="az" role="group" aria-label="Choose a letter">${['All',...LET].map(x=>`<button type="button" data-v="${x}" aria-pressed="${x===at}">${x}</button>`).join('')}</div><p id="gn" aria-live="polite" style="margin:0"></p><div class="gl" id="gl" style="margin-top:0"></div></section>`;
+  const f=()=>{const q=$('#gs').value.trim().toLowerCase(),r=ALLG.filter(g=>q?(g[0]+g[1]).toLowerCase().includes(q):at==='All'||g[0][0].toUpperCase()===at);$$('#az button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(q?'All':at)));$('#gl').innerHTML=r.map(g=>`<div><h3>${g[0]}</h3><p>${g[1]} <a href="#${g[2]}">${g[2].startsWith('ai-')?'Try it':'See lesson'}</a></p></div>`).join('');$('#gn').textContent=r.length?'':'No term matches. Try a shorter word.'};$('#gs').oninput=f;$$('#az button').forEach(b=>b.onclick=()=>{at=b.dataset.v;$('#gs').value='';f()});f()}
 
 function route(first){
   const h=location.hash.slice(1),l=byId[h],lab=h.startsWith('lab-')||h==='labs';if(h==='main'||h==='skip'){main.focus();return}
   let cd='';const ty=typ[h],fa=fams[h]||ty&&ty.f;if(l||fa)CODE.route('');if(l)lesson(l);else if(fa)family(fa,ty);else if(cd=CODE.route(h));else if(h==='types')typesMap();else if(lab)labs(h.slice(4));else if(h==='path'||h.startsWith('path-'))path(h.slice(5));else if(h==='practice')practice();else if(h==='glossary')gloss();else home();
   document.title=(cd?cd+' | ':l?l.t+' | ':ty?ty.s+' | ':fa?fa.t+' | ':h==='types'?'Map of AI | ':lab?'Labs | ':h.startsWith('path')?'Your path | ':h==='practice'?'Practice | ':h==='glossary'?'Glossary | ':'')+'Hands-on AI';
   const nav=h.startsWith('path')?'path':cd?'code':l||h==='lessons'?'lessons':fa||h==='types'?'types':lab?'lessons':h;$$('.top nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(ty)return;if(h==='lessons')$('#lessons').scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});if(first!==true)main.focus({preventScroll:true})}
+  if(ty)return;if(h==='lessons'||h==='path-save')$(h==='lessons'?'#lessons':'#save').scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});if(first!==true)main.focus({preventScroll:true})}
 addEventListener('hashchange',route);route(true);
 }
