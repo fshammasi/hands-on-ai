@@ -185,7 +185,59 @@ const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence
 ['INT4 weights for a 70B model need about…',['35 GB','70 GB','280 GB'],'70 billion × 4 ÷ 8 = 35 billion bytes, before the KV cache.'],
 ['Why can accuracy fall when you drop rows with missing values?',['The rows left over may not be typical','Because missing values hold the largest numbers','Because models need a fixed number of rows'],'Dropping rows is safe mainly when values are missing completely at random.'],
 ['Importance of a feature drops to near zero after you add a copy of it. Why?',['The two copies share the credit','The feature never mattered, and the copy revealed it','The copy introduced random noise into the model'],'Correlated features split importance, so a low score does not mean useless.']];
-const GLOSS=`AdaBoost|The first popular boosting method. It gives more weight to the rows that earlier models got wrong.|ai-boosting
+const GLOSS=`Anomaly detection|Finding the rare cases that do not look like the others, such as a stolen card being used.|ai-anomaly
+API (application programming interface)|A fixed way for one program to ask another for something, such as sending a text and getting back a label.|ai-deployment
+Batch job|Work done in one go at a set time, such as scoring all customers every night.|ai-deployment
+Chip layout|Deciding where the parts of a computer chip go, so that the wires are short.|ai-optimisation
+Coding agent|An AI that reads a project, changes the code, runs the tests and tries again.|ai-agentic
+Computer use|An AI that works with a screen, mouse and keyboard as a person does.|ai-agentic
+Drug discovery|The search for molecules that could become medicines. AI picks the promising ones to test in the lab.|ai-science
+Few-shot learning|Learning something new from only a handful of examples.|ai-meta-learning
+Gene finding|Marking which parts of a long DNA sequence are genes.|ai-hmm
+Outlier|A value far away from the others. It may be a mistake, or the most interesting case.|ai-dbscan
+Single-cell biology|Measuring thousands of genes in each single cell, then grouping cells that behave alike.|ai-umap
+Speaker recognition|Telling who is talking from the sound of the voice.|ai-gmm
+Time series|Values measured one after another over time, such as hourly temperatures.|ai-forecasting
+Topic discovery|Grouping documents by the words they share, without naming the topics first.|ai-unsupervised
+Triage|Deciding who needs help first.|ai-decision-tree
+A/B test|Showing two versions to two random groups of people and comparing the results.|production
+AlphaFold|A model from Google DeepMind that predicts the 3D shape of a protein from its sequence. Its work shared the 2024 Nobel Prize in Chemistry.|ai-science
+Constraint|A rule that a solution is not allowed to break.|ai-constraints
+CTC (connectionist temporal classification)|A way to turn one letter per slice of sound into a word, by merging repeats and removing blanks.|ai-asr
+Dijkstra’s algorithm|A method that finds the shortest route by always opening the nearest place next.|ai-dijkstra
+Diffusion transformer|A diffusion model whose network is a transformer. Many image and video generators use one.|image-generation
+EfficientNet|A family of image networks that grow in depth, width and picture size together, to be accurate for their size.|ai-resnet
+Entity extraction|Finding the names of people, places, dates and amounts in a text.|ai-nlp
+Expert system|A program that copies a specialist’s decisions with many if-then rules.|ai-symbolic
+Gaussian splatting|Building a 3D scene from millions of soft coloured blobs.|ai-splatting
+Ground truth|The answer that is accepted as correct, used to score a model.|measuring
+IoU (intersection over union)|A score for how well two shapes match: the shared area divided by the total area.|ai-detection
+Knowledge graph|Facts stored as a network: things are joined by named links, such as “Rome, capital of, Italy”.|ai-symbolic
+Mamba|A state space model that decides from the input what to keep in its memory.|ai-ssm
+Mel spectrogram|A picture of sound: time runs across, pitch runs up, and brightness shows loudness.|ai-asr
+Mesh|A 3D surface made of many small flat triangles, as used in games and 3D printing.|ai-splatting
+Motion capture|Recording how a person moves and using it to move a digital figure. AI can do it from ordinary video.|ai-video-3d
+NeRF (neural radiance field)|A network that learns a scene’s colour and density from photos, so it can be seen from new angles.|ai-nerf
+Neuromorphic chip|A chip built like a brain, with neurons that send pulses and rest when nothing happens.|ai-snn
+NPU (neural processing unit)|A small chip in phones and laptops made to run neural networks with little power.|ai-hardware
+Object detection|Finding each object in a picture and drawing a named box around it.|ai-detection
+OCR (optical character recognition)|Turning a picture of text into text that you can edit and search.|ai-computer-vision
+Perceptron|A single artificial neuron that answers yes or no.|ai-perceptron
+QLoRA|LoRA with the frozen model stored in 4 bits, so that it fits on a smaller graphics card.|ai-lora
+ResNet|A deep image network with shortcuts around its layers.|ai-resnet
+RLAIF (reinforcement learning from AI feedback)|Like RLHF, but another AI judges the replies by following written principles.|ai-rlhf
+SAT solver|A program that finds true-or-false values that satisfy a long list of rules, or proves that none exist.|ai-constraints
+Segmentation|Giving every pixel of a picture a label, which makes exact outlines.|ai-segmentation
+Speech recognition|Turning speech into text. It is also called ASR.|ai-asr
+State space model|A network that reads a sequence while keeping a summary of fixed size.|ai-ssm
+Text-to-video|Making a short film clip from a written description.|ai-video-3d
+TPU (tensor processing unit)|Google’s chip built only for the sums that neural networks need.|ai-hardware
+Upscaling|Making a small picture larger and filling in likely detail.|ai-gan
+Vocoder|The part of a speech system that turns a plan of the sound into a real sound wave.|ai-tts
+Voice assistant|A program you talk to. It joins speech to text, a language model and text to speech.|ai-asr
+Voice cloning|Making a computer voice that sounds like a certain person, sometimes from a few seconds of audio.|ai-tts
+YOLO (you only look once)|A family of fast object detectors that find all the boxes in one pass.|ai-detection
+AdaBoost|The first popular boosting method. It gives more weight to the rows that earlier models got wrong.|ai-boosting
 Alpha-beta pruning|Skipping moves in a game search that cannot change the decision.|ai-game-search
 BERT|A transformer that reads a whole sentence at once, in both directions. It is used to understand text, not to write it.|attention
 CatBoost|Gradient boosting that handles categories, such as city names, without leaking the answer.|ai-catboost

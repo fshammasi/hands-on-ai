@@ -19,7 +19,8 @@ active-learning|Train a first model on a few labelled examples.|Let it score the
 online-learning|The model makes a prediction for each new example as it arrives.|When the true answer comes in, it makes one small correction.|It moves on without storing everything, so it can follow a changing world.|Data never stops arriving and yesterday’s patterns go out of date.
 meta-learning|Prepare many small tasks, each with only a few examples.|The model adapts to each task, and is scored on how well it did after adapting.|Training improves its starting point, so that a few examples are enough for the next task.|You will meet many similar tasks, each with very little data.
 distillation|Train a large, accurate teacher model.|Record its full answers: “80% cat, 15% fox” says more than “cat”.|Train a small student to give the same answers.|The large model is good enough but too slow or costly to run.
-pathfinding|Begin at the start and list the squares you can reach next.|Dijkstra’s method opens the one with the shortest route so far. A* adds an estimate of the distance left.|When the goal is opened, follow the links back. That is the shortest route, if the estimate never exaggerates.|The map is known and you need a route you can prove is the shortest.
+dijkstra|Give the start a distance of 0 and every other place “unknown”.|Open the nearest place not yet settled. Its distance is final, because every other way is already longer.|Update its neighbours if going through it is shorter, and repeat.|You need the shortest route to many places, or have no good hint about the direction. Road lengths must not be negative.
+pathfinding|Keep two numbers for every place: the distance travelled, and an estimate of the distance left.|Always open the place with the smallest total. The estimate pulls the search towards the goal.|When the goal is opened, follow the links back. The route is the shortest if the estimate never exaggerates.|You want one route to one goal, and can estimate the distance left, for example in a straight line.
 game-search|List every move you could make, then every reply, and so on.|Score the final positions: a win is good, a loss is bad.|Work back: you pick the highest score, and your opponent is assumed to pick the lowest.|Two sides take turns, nothing is hidden, and the game is small or can be cut short with an estimate.
 mcts|From the current position, follow the moves that look best so far, with a bonus for those rarely tried.|Add one new position and play on quickly to the end, or ask a neural network to judge it.|Send the result back up the path. After many rounds, play the most visited move.|The game is too large to search fully, as in Go, but it is quick to simulate.
 optimisation|Start with any complete plan and measure its cost.|Make a small change, such as swapping two stops, and keep it if the plan improves.|Simulated annealing also accepts some worse steps early on, to escape a plan that is only locally best.|There are too many plans to check and a very good answer is good enough.
@@ -48,8 +49,10 @@ gmm|Assume the data comes from K oval clouds, and guess where they are.|For each
 pca|Centre the data, and put all columns on the same scale if their units differ.|Find the direction in which the points spread out most, then the next one at a right angle to it.|Keep the first few directions and describe each point by its position along them.|You have many related columns and want fewer of them, without labels.
 tsne|For every point, turn distances into “how likely are you my neighbour?”. The perplexity sets how many neighbours count.|Scatter the points on a flat page and measure the same thing there.|Pull and push the points until both match. Close neighbours matter far more than distant ones.|You want to see whether groups exist in complex data. Use it for looking, not as input to another model.
 umap|Link every point to its nearest neighbours, with stronger links for closer ones.|Place the points on a flat page, starting from a rough layout of that network.|Linked points pull together and random other points push apart, until the map settles.|You want a map of a large dataset, faster than t-SNE, and may need to add new points later.
-mlp|A perceptron is one neuron: it weighs its inputs, adds them up and answers yes or no.|An MLP stacks layers of neurons, each passing its sum through a curve such as ReLU.|Training sends the error backwards through the layers and corrects every weight a little.|Inputs are plain numbers with no order or picture structure, or you need a building block.
+perceptron|Multiply each input by its weight and add everything up, with a starting value called the bias.|Answer yes if the total is above zero, and no otherwise.|After a wrong answer, move the weights a little towards the right one. After a right answer, change nothing.|You want to understand what one neuron does, or the two groups can be split by a straight line.
+mlp|Join neurons into layers. Every neuron receives all the outputs of the layer before.|Pass each sum through a curve such as ReLU. Without it, many layers would act like one.|Training sends the error backwards through the layers and corrects every weight a little.|Inputs are plain numbers with no order or picture structure, or you need a building block.
 cnn|Slide a small grid of weights, a filter, over the image and note where its pattern appears.|Stack layers: the first find edges, the next find shapes, the later ones find whole objects.|Shrink the picture along the way and turn the final patterns into an answer.|You work with images or other grids, especially with modest data or small devices.
+resnet|Each block learns a small change to its input, not a whole new picture of it.|A shortcut carries the input around the block and adds it to the result.|In training the error travels back along the same shortcuts, so early layers still get a strong signal.|You need an accurate image model, usually starting from a trained one such as ResNet-50.
 rnn|Read the first item and write a summary of it into a small memory.|For each next item, mix it with the memory, using the same weights every time.|After the last item, use the memory to give the answer.|Sequences are short and the model must be tiny. Otherwise choose an LSTM, GRU or transformer.
 lstm|Keep two memories: a long-term one and a short-term one.|Three gates, each between 0 and 1, decide what to erase, what to write and what to show.|Because the long-term memory is mostly added to, not rewritten, early items can last.|You have sensor or time data, modest computing power, and patterns that stretch over many steps.
 gru|Keep one memory. A reset gate decides how much of it to use when reading the next item.|From that, make a suggestion for the new memory.|An update gate blends old and new: near 0 it keeps the old, near 1 it takes the new.|You would use an LSTM but want fewer weights and faster training. Try both, as results are often close.
@@ -70,9 +73,15 @@ multimodal|A separate encoder turns each kind of input, such as an image or a so
 world-model|Record what happened: the situation, the action, and what came next.|Train a network to predict the next situation from the current one and an action.|Let an agent try plans inside this imagined world before acting in the real one.|Real practice is slow, costly or dangerous.
 vla|A vision encoder reads the camera image, and a language model reads the instruction.|Together they produce a short series of movements instead of words.|The robot makes the first moves, looks again and repeats.|A robot or computer agent must follow many different spoken or written instructions.
 nlp|Split the text into tokens and turn them into numbers that carry meaning.|A model trained on much text reads them in context.|A final part gives what the task needs: a label, the names in the text, a translation or a summary.|Your information sits in text and there is too much to read by hand.
-computer-vision|An image arrives as a grid of numbers for colour and brightness.|A CNN or a vision transformer turns the grid into patterns and objects.|The output fits the task: one label, boxes around objects, or a label for every pixel.|People can see the answer in the picture, and you have examples from the same cameras and light.
-speech|Cut the sound into tiny slices and measure the pitches in each one.|For recognition, a network turns the slices into text. For speaking, it turns text into slices.|A final step cleans up the result: spelling and punctuation, or a natural-sounding wave.|People need to use their voice or hands-free tools, or recordings must become text.
-video-3d|For video, a diffusion model cleans up noise across many frames together, so that they match.|For 3D, NeRF learns the colour and density at every point in space from ordinary photos.|Gaussian splatting uses millions of soft blobs instead, which can be drawn in real time.|You need drafts, effects or a 3D copy of a real place, and will check the result by eye.
+computer-vision|An image arrives as a grid of numbers for colour and brightness.|A CNN or a vision transformer turns the grid into patterns, and then into objects.|The last layer fits the question: one label for the picture, the text in it, or a match with a known face.|One answer for the whole picture is enough, and you have examples from the same cameras and light.
+detection|A network turns the picture into patterns, as for any vision task.|At many places it predicts a box, a name and how sure it is.|Boxes below a chosen certainty are dropped, and boxes on the same object are reduced to the best one.|You need to count things or know where they are, and a rough box is good enough.
+segmentation|The network shrinks the picture step by step, to understand what is in it.|It then grows back to full size, and reuses the early detail to place the edges exactly.|Every pixel gets the label with the highest score, which draws the outline.|The exact shape or area matters, as in medicine, maps and photo editing.
+asr|Cut the sound into slices of about 25 thousandths of a second, and measure the pitches in each.|A network turns the slices into letters or word pieces, using the sounds before and after.|Repeats and blanks are removed, and a language model helps to choose between words that sound alike.|People speak faster than they type, or recordings must become searchable text.
+tts|Turn the text into sounds: “Dr.” becomes “doctor”, and “read” depends on the sentence.|A network predicts the pitch, length and tone of each sound, often to match a chosen voice.|A second network, the vocoder, turns that plan into a sound wave.|People cannot look at a screen, or the text changes too often to record.
+music|Turn recordings into a long row of sound tokens, or into pictures of sound.|A model learns what usually follows, or how to remove noise, together with a text description.|It creates new tokens from your description, and a decoder turns them back into sound.|You need drafts or background sound, and have checked the licence.
+video-3d|Treat a clip as one block: many frames, not separate pictures.|Start with noise in the whole block, and remove it step by step, guided by the text.|While cleaning, each frame looks at the others, so that shapes and colours stay the same.|You need a short draft or effect, and a person will check every clip.
+nerf|Take many photos of a scene and work out where the camera stood for each.|For every pixel, send a ray into the scene and ask a small network for colour and density along it.|Add these up into one pixel colour, compare with the photo, and correct the network.|You want a very realistic copy of a real place and do not need to draw it at full speed.
+splatting|Start with a rough cloud of 3D points found from your photos.|Turn each point into a soft blob with a position, shape, colour and transparency.|Draw the blobs, compare with the photos, then move, split or remove them until the pictures match.|You want to walk through a real place smoothly, on a headset or in a browser.
 recommender|Collect what people watched, bought or rated.|Learn a short list of numbers for every person and every item, so that good matches point the same way.|Find a few hundred likely items quickly, then rank them carefully.|You have many items and many users, and enough history to learn from.
 forecasting|Put the past in time order and separate the trend, the season and the noise.|Fit a model on the earlier part and test it on the later part, never the other way round.|Predict ahead and show a range, which gets wider the further you look.|The past repeats itself to some degree and you must plan ahead.
 anomaly|Learn what normal looks like from ordinary data.|Give every new case a score for how far it is from normal.|Choose the alert level: lower catches more problems but raises more false alarms.|The bad cases are rare, varied, or not known in advance.
@@ -256,5 +265,54 @@ groups:[['Method','Gives you','You must choose','Strong point','Weak point'],
 ['gmm','A chance for every group','Number of clouds','Overlapping groups','Oval groups only'],
 ['pca','Fewer columns','How many to keep','Fast, repeatable, reusable','Straight patterns only'],
 ['tsne','A 2D map','Perplexity','Shows local groups clearly','Cannot place new points'],
-['umap','A 2D map, or a few columns','Neighbours, minimum distance','Fast, can place new points','Distances are hard to trust']]};
+['umap','A 2D map, or a few columns','Neighbours, minimum distance','Fast, can place new points','Distances are hard to trust']],
+'learning-styles':[['Way of learning','What you need','Where the answer comes from','Strong point','Weak point'],
+['supervised','Many labelled examples','People','Reliable and easy to test','Labels are costly'],
+['semi-supervised','A few labels, much raw data','People, then the model','Saves labelling','Spreads early mistakes'],
+['self-supervised','Huge raw data','Hidden parts of the data','No labels at all','Needs great computing power'],
+['unsupervised','Raw data','Nobody: it finds structure','Good for exploring','Hard to judge'],
+['rl','A place to practise','Rewards','Learns to act','Needs many tries'],
+['transfer','A trained model, some labels','The old model and people','Works with little data','Keeps the old model’s flaws'],
+['active-learning','A person who can answer','People, for chosen cases','Fewest labels','The choice can be one-sided']],
+reasoning:[['Method','Best for','Finds the best answer?','What you must provide'],
+['dijkstra','Routes to many places','Yes','A map with distances'],
+['pathfinding','One route to one goal','Yes, with a fair hint','A map and a hint'],
+['game-search','Small games for two','Yes, if searched to the end','The rules'],
+['mcts','Large games and plans','Gets closer with more trials','A fast simulator'],
+['optimisation','Huge numbers of plans','Good, not always best','A cost and small changes'],
+['linear-programming','Mixes within limits','Yes','Straight-line sums'],
+['constraints','Rules that must all hold','Any valid answer','The rules'],
+['evolution','Problems with no formula','Good, not always best','A score'],
+['bayes-net','Finding causes from clues','Gives probabilities','Causes and their odds']],
+architectures:[['Design','Made for','How it sees the data','Strong point','Weak point'],
+['mlp','Plain numbers','Everything at once','Simple','Too many weights for images'],
+['cnn','Images','Small windows','Few weights, fast','Wider view needs depth'],
+['resnet','Images, deep stacks','Small windows plus shortcuts','Trains when very deep','Heavier to run'],
+['lstm','Sequences','One step at a time, two memories','Remembers for longer','Slow, step by step'],
+['gru','Sequences','One step at a time, one memory','Lighter than LSTM','Slow, step by step'],
+['transformer','Text and nearly anything','Every item looks at the others','Best quality with much data','Cost grows with the square of the length'],
+['ssm','Very long sequences','One running summary','Cost grows in a straight line','Can lose exact details'],
+['gnn','Networks of links','Neighbours','Uses the connections','Deep stacks blur'],
+['vae','Creating, compressing','Through a narrow middle','Smooth and stable','Blurry'],
+['gan','Creating images','Forger against detective','Sharp, one fast step','Hard to train'],
+['diffusion','Creating images, video','From noise, step by step','Quality and variety','Many steps']],
+'foundation-models':[['Model','Reads','Gives','Choose it for','Cost'],
+['llm','Text','Text','Writing, coding, questions','Medium'],
+['slm','Text','Text','Private, offline, narrow tasks','Low'],
+['lrm','Text','Text, after longer thinking','Maths, planning, hard code','High'],
+['multimodal','Text, images, sound','Mostly text','Questions about pictures or speech','Medium to high'],
+['world-model','Situations and actions','What happens next','Safe practice for agents','High to train'],
+['vla','Images and instructions','Movements','Robots','High to train']],
+applications:[['Job','The question it answers','Output','Usual score'],
+['nlp','What does this text say or mean?','Label, names, text','F1, or people’s ratings'],
+['computer-vision','What is in this picture?','One label','Accuracy'],
+['detection','What is where?','Boxes with names','Overlap (IoU) and mAP'],
+['segmentation','Which pixels exactly?','Outlines','Overlap (IoU or Dice)'],
+['asr','What was said?','Text','Word error rate'],
+['tts','How would it sound?','A voice','Listeners’ ratings'],
+['nerf','How does this place look in 3D?','New views, slow to draw','Likeness to real photos'],
+['splatting','How does this place look in 3D?','New views in real time','Likeness to real photos'],
+['recommender','What might you like?','A ranked list','Clicks in a fair test'],
+['forecasting','What comes next?','Numbers with a range','Miss against a simple rival'],
+['anomaly','Is this unusual?','An alarm','Caught cases and false alarms']]};
 if(typeof module!=='undefined')module.exports={HOW,MLCODE,COMPARE};

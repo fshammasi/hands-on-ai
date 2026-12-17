@@ -28,8 +28,8 @@ Each model is built in 4 to 6 steps, and every step is checked.
 - Python from zero: ten small exercises, up to the numpy the builds use
 - An expert track: autograd, a tokeniser, KV cache, LoRA, speculative decoding, DPO, calibration and conformal prediction
 - 81 short exercises in total, including ten broken models to fix and eight blank-page challenges
-- A map of 77 types of AI. Each one has a working demo, a three-step explanation, when to choose it, and the expert details
-- Runnable Python for the classic machine learning methods, from linear regression to XGBoost and LightGBM
+- A map of 86 types of AI. Each one has a working demo, a three-step explanation, when to choose it, and the expert details
+- A short Python example for nearly every type, most of which run on the page, and tables that compare similar methods
 - A free Python playground and an AI studio
 - A course helper on every page that explains terms, gives hints and explains errors
 - Four themes to choose from
