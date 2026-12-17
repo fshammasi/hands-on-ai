@@ -185,7 +185,45 @@ const EXPERT=[['A classifier has 99% sensitivity and 99% specificity. Prevalence
 ['INT4 weights for a 70B model need about…',['35 GB','70 GB','280 GB'],'70 billion × 4 ÷ 8 = 35 billion bytes, before the KV cache.'],
 ['Why can accuracy fall when you drop rows with missing values?',['The rows left over may not be typical','Because missing values hold the largest numbers','Because models need a fixed number of rows'],'Dropping rows is safe mainly when values are missing completely at random.'],
 ['Importance of a feature drops to near zero after you add a copy of it. Why?',['The two copies share the credit','The feature never mattered, and the copy revealed it','The copy introduced random noise into the model'],'Correlated features split importance, so a low score does not mean useless.']];
-const GLOSS=`Adam|A popular way to train that gives every weight its own step size.|gradient-descent
+const GLOSS=`AdaBoost|The first popular boosting method. It gives more weight to the rows that earlier models got wrong.|ai-boosting
+Alpha-beta pruning|Skipping moves in a game search that cannot change the decision.|ai-game-search
+BERT|A transformer that reads a whole sentence at once, in both directions. It is used to understand text, not to write it.|attention
+CatBoost|Gradient boosting that handles categories, such as city names, without leaking the answer.|ai-catboost
+Classifier-free guidance|A dial in image generators that sets how strictly the picture follows the prompt.|image-generation
+Conformal prediction|A way to turn any model’s answer into a range that contains the truth as often as you choose, such as 90% of the time.|uncertainty
+Cosine similarity|A score for how closely two lists of numbers point in the same direction.|embeddings
+Cross-entropy|The usual error for choosing between categories. It is high when the model gave the right answer a low chance.|next-word
+DBSCAN|A grouping method that follows crowded areas of any shape and marks lonely points as noise.|ai-dbscan
+Deep Q-network (DQN)|Reinforcement learning where a neural network estimates how good each action is, in place of a table.|reinforcement
+Double descent|When the test error rises and then falls again as a model becomes very large.|overfitting
+Elbow|The bend in a chart of error against number of groups. It suggests how many groups to use.|clustering
+Gaussian mixture|A grouping method that describes data as overlapping clouds and gives each point a chance of belonging to each.|ai-gmm
+GPTQ|A method for storing a trained language model in about 4 bits per weight while losing little quality. AWQ is a similar one.|efficiency
+Gradient boosting|Boosting where each new small tree is trained on the errors that remain.|ai-boosting
+IDF (inverse document frequency)|A score that makes rare words count more than common ones in a search.|rag-agents
+K-means++|A way to place the starting centres far apart, so that K-means ends in a better result.|ai-kmeans
+Latent diffusion|Diffusion that works on a compressed version of the picture, which makes it much cheaper.|image-generation
+LightGBM|A very fast form of gradient boosting, made for large tables.|ai-lightgbm
+Linearly separable|Two groups that a single straight line can split without mistakes.|neuron
+Minimax|Choosing the move with the best result, assuming the opponent replies as well as possible.|ai-game-search
+Monte Carlo tree search|Choosing a move by playing many quick trial games, mostly along the promising lines.|ai-mcts
+N-gram model|A simple language model that counts which word usually follows the last few words.|next-word
+PCA (principal component analysis)|Turning many columns into a few new ones that keep as much of the spread as possible.|ai-pca
+Policy gradient|Reinforcement learning that adjusts the choice of actions directly, making rewarded ones more likely.|reinforcement
+PPO (proximal policy optimisation)|A popular policy gradient method that limits how much the behaviour can change in each step.|reinforcement
+Re-rank|A second, more careful sort of the search results before the best ones are used.|rag-agents
+Residual connection|A shortcut that adds a layer’s input to its output, so that very deep networks can still learn.|networks
+ROC curve|A chart of caught cases against false alarms for every cut-off. The area under it (AUC) is 1 for a perfect model and 0.5 for guessing.|measuring
+Shadow mode|Running a new model on live data without using its answers, to check it safely.|production
+Simulated annealing|A search that sometimes accepts a worse step early on, so that it does not get stuck.|ai-optimisation
+Stochastic gradient descent|Training with a small random part of the data for each step, in place of all of it.|gradient-descent
+Support vector machine|A classifier that looks for the widest gap between two groups.|ai-svm
+System prompt|Fixed instructions that an app gives the model before the user’s message.|prompting
+Training-serving skew|When a feature is calculated one way in training and another way in live use.|production
+Vision transformer|A transformer that cuts a picture into patches and reads them like words.|vision
+Word2vec|An early method that gives each word one list of numbers, learned from the words around it.|embeddings
+XGBoost|Gradient boosting with a penalty for complexity, so that every split must earn its place.|ai-xgboost
+Adam|A popular way to train that gives every weight its own step size.|gradient-descent
 Aleatoric and epistemic uncertainty|Noise in the world that data cannot remove, and the model’s own ignorance, which more data can reduce.|uncertainty
 Backdoor path|A hidden route that makes two things move together without one causing the other.|uncertainty
 Boosting|Building many small trees in a row, each fixing the mistakes of the ones before.|overfitting

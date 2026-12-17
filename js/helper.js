@@ -10,7 +10,7 @@ const STOP=new Set('a an and are as at be can do does did doe for from give have
 const stem=w=>w.length>4&&/[^s]s$/.test(w)?w.slice(0,-1):w,raw=s=>s.toLowerCase().replace(/[’']/g,'').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const toks=s=>raw(s).flatMap(w=>SYN[w]?SYN[w].split(' '):[w]).map(stem).filter(w=>!STOP.has(w)),norm=s=>' '+raw(s).map(stem).join(' ')+' ';
 const names=t=>{const o=[t.replace(/\(.*?\)/g,'')],p=t.match(/\((.*?)\)/);if(p)o.push(p[1]);return o.flatMap(x=>x.split(/,| and (?=[A-Z])/)).map(norm).filter(x=>x.trim().length>1)};
-const DOCS=[...GLOSS.map(g=>({k:'term',t:g[0],d:g[1],h:g[2],l:'Lesson',x:''})),...TYPES.map(t=>({k:'type',t:t.t,n:[t.t,t.s],d:t.d+' For example: '+t.c,h:'ai-'+t.id,l:'Try it',x:t.k+' '+t.u.join(' ')})),
+const DOCS=[...GLOSS.map(g=>({k:'term',t:g[0],d:g[1],h:g[2],l:g[2].startsWith('ai-')?'Try it':'Lesson',x:''})),...TYPES.map(t=>({k:'type',t:t.t,n:[t.t,t.s],d:t.d+' '+HOW[t.id].s.join(' ')+' For example: '+t.c,h:'ai-'+t.id,l:'Try it',x:t.k+' '+t.u.join(' ')})),
  ...LESSONS.map(l=>({k:'lesson',t:l.t,d:l.lead+' '+strip(l.core.split('</p>')[0]),h:l.id,l:'Lesson',x:strip(l.core+l.more)})),...BUILDS.map(b=>({k:'build',t:b.t,d:b.d,h:'build-'+b.id,l:'Build',x:b.steps.map(s=>s.t+' '+strip(s.i)).join(' ')})),...CH.map(c=>({k:'code',t:c.t,d:strip(c.i),h:'code-'+c.id,l:'Exercise',x:''}))];
 const DF={};DOCS.forEach(d=>{d.T=new Set(toks(d.t+' '+(d.n||[]).join(' ')));d.D=new Set(toks(d.d));d.X=new Set(toks(d.x));d.N=(d.n||[d.t]).flatMap(names);new Set([...d.T,...d.D,...d.X]).forEach(w=>DF[w]=(DF[w]||0)+1)});
 const idf=w=>Math.log(1+DOCS.length/(DF[w]||.3)),PK={term:1.25,type:1.1,lesson:1.12,build:.9,code:.75};
