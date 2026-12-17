@@ -227,4 +227,4 @@ footer{padding-bottom:90px}@media(max-width:600px){.hpan{inset-inline:0;bottom:0
 @media(max-width:1000px){.bld{grid-template-rows:none;row-gap:20px}.bld>.console,.bld>.aid{grid-column:1;grid-row:auto}.bld>.aid{margin-top:0}}
 @media(max-width:600px){.bld .lede{font-size:17px;margin-bottom:10px}.bld .need{margin-bottom:8px}.bld .stepper{margin:8px 0 14px}}
 .az{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.az button{min-width:44px;min-height:44px;padding:4px 8px;font-size:15px}.az button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.clist a{height:100%}.clist.path{grid-auto-rows:1fr}.clist.path a{padding-block:14px}
+.clist li{display:flex}.clist a{flex:1;min-width:0}.clist.path{grid-auto-rows:1fr}.clist.path a{padding-block:14px}
